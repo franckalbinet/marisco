@@ -1,0 +1,19 @@
+ja,n,datasets,en,notes,reviewed
+蒸発乾固法,3250,seawater,Evaporation to dryness,,False
+鉄バリウム共沈法,2308,seawater,Iron-barium co-precipitation,,False
+リンモリブデン酸アンモニウム吸着捕集法,2228,seawater,Ammonium phosphomolybdate (AMP) adsorption,,False
+常圧蒸留法,1677,seawater,Atmospheric-pressure distillation,,False
+電解濃縮法,1267,seawater,Electrolytic enrichment,,False
+減圧蒸留法,864,seawater,Reduced-pressure distillation,,False
+γ線スペクトロメトリー,294,seawater,Gamma spectrometry,,False
+硫化コバルト共沈法(参考値),122,seawater,Cobalt sulphide co-precipitation (reference value),参考値 (reference value) marks a result of lower reliability,False
+0,89,seawater,,Not a method: data error,False
+γ[放射平衡から評価],36,seawater,Gamma (evaluated from radioactive equilibrium),,False
+ICP-MS,30,seawater,ICP-MS,,False
+放射化学分析,30,seawater,Radiochemical analysis,,False
+α線スペクトロメトリー,24,seawater,Alpha spectrometry,,False
+全α,18,seawater,Gross alpha,,False
+LSC,12,seawater,Liquid scintillation counting,,False
+ベンゼン合成法,6,seawater,Benzene synthesis,,False
+放射平衡から評価,6,seawater,Evaluated from radioactive equilibrium,,False
+蒸発乾固法(参考値),6,seawater,Evaporation to dryness (reference value),参考値 (reference value) marks a result of lower reliability,False

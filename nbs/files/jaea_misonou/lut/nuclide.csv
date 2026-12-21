@@ -1,0 +1,78 @@
+ja,n,datasets,en,notes,reviewed
+Cs-134,331581,biota biota_fa_cs134 seawater sediment,Cs-134,,False
+Cs-137,331568,biota biota_fa_cs137 seawater sediment,Cs-137,,False
+H-3,15454,seawater,H-3,,False
+全β,14299,seawater,Gross beta,,False
+H-3(迅速分析),6005,seawater,H-3 (rapid analysis),,False
+Sr-90,5695,biota seawater sediment,Sr-90,,False
+I-131,2815,biota seawater sediment,I-131,,False
+Pu-239+240,1949,seawater sediment,Pu-239+240,,False
+Pu-238,1949,seawater sediment,Pu-238,,False
+H-3(組織自由水型),1895,biota,"H-3, tissue free-water tritium (TFWT)",,False
+Ru-106,1704,seawater sediment,Ru-106,,False
+Co-60,1702,seawater sediment,Co-60,,False
+Ce-144,1641,seawater sediment,Ce-144,,False
+Mn-54,1639,seawater sediment,Mn-54,,False
+Fe-59,1638,seawater sediment,Fe-59,,False
+Co-58,1638,seawater sediment,Co-58,,False
+Nb-95,1638,seawater sediment,Nb-95,,False
+Zr-95,1620,seawater sediment,Zr-95,,False
+Cs-137(詳細分析),1437,seawater,Cs-137 (detailed analysis),,False
+Cs-134(詳細分析),1435,seawater,Cs-134 (detailed analysis),,False
+H-3(有機結合型),986,biota,"H-3, organically bound tritium (OBT)",,False
+Cr-51,741,seawater sediment,Cr-51,,False
+H-3(全トリチウム),694,biota,"H-3, total tritium",,False
+K-40,501,seawater sediment,K-40,,False
+Sb-125,356,seawater sediment,Sb-125,,False
+γ線核種(迅速分析),207,seawater,Gamma-emitting nuclides (rapid analysis),Not a single nuclide,False
+I-129,165,biota seawater,I-129,,False
+C-14,133,biota seawater,C-14,,False
+Ag-110m,133,biota seawater,Ag-110m,,False
+全β(参考値),128,seawater,Gross beta (reference value),,False
+Am-241,64,seawater sediment,Am-241,,False
+Cm-242,61,seawater sediment,Cm-242,,False
+Cm-243+244,43,sediment,Cm-243+244,,False
+Ni-63,21,seawater,Ni-63,,False
+Cd-113m,21,seawater,Cd-113m,,False
+Tc-99,21,seawater,Tc-99,,False
+Te-125m,21,seawater,Te-125m,,False
+Y-90,21,seawater,Y-90,,False
+Cm-244,21,seawater,Cm-244,,False
+Eu-154,21,seawater,Eu-154,,False
+Eu-155,21,seawater,Eu-155,,False
+Ba-140,18,seawater,Ba-140,,False
+Zn-65,18,seawater,Zn-65,,False
+Y-91,18,seawater,Y-91,,False
+Sn-123,18,seawater,Sn-123,,False
+Te-129m,18,seawater,Te-129m,,False
+Te-129,18,seawater,Te-129,,False
+Te-127,18,seawater,Te-127,,False
+Ba-137m,18,seawater,Ba-137m,,False
+Am-243,18,seawater,Am-243,,False
+Te-123m,18,seawater,Te-123m,,False
+Tb-160,18,seawater,Tb-160,,False
+Sr-89,18,seawater,Sr-89,,False
+Sn-126,18,seawater,Sn-126,,False
+Gd-153,18,seawater,Gd-153,,False
+Cd-115m,18,seawater,Cd-115m,,False
+Pm-148,18,seawater,Pm-148,,False
+Sb-124,18,seawater,Sb-124,,False
+Ce-141,18,seawater,Ce-141,,False
+Ru-103,18,seawater,Ru-103,,False
+Rh-106,18,seawater,Rh-106,,False
+Rh-103m,18,seawater,Rh-103m,,False
+Rb-86,18,seawater,Rb-86,,False
+Cm-243,18,seawater,Cm-243,,False
+Pr-144m,18,seawater,Pr-144m,,False
+Pr-144,18,seawater,Pr-144,,False
+Eu-152,18,seawater,Eu-152,,False
+Cs-136,18,seawater,Cs-136,,False
+Pm-146,18,seawater,Pm-146,,False
+Pm-148m,18,seawater,Pm-148m,,False
+U-234,17,seawater sediment,U-234,,False
+U-238,17,seawater sediment,U-238,,False
+Np-237,15,seawater,Np-237,,False
+Fe-55,15,seawater,Fe-55,,False
+Se-79,15,seawater,Se-79,,False
+γ線核種,3,seawater,Gamma-emitting nuclides,Not a single nuclide,False
+U-235,2,sediment,U-235,,False

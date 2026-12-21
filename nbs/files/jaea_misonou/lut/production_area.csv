@@ -1,0 +1,14 @@
+ja,n,datasets,en,notes,reviewed
+福島県沖,207488,biota biota_fa_cs134 biota_fa_cs137,Off Fukushima Prefecture,,False
+三陸南部沖,82212,biota biota_fa_cs134 biota_fa_cs137,Off southern Sanriku,,False
+三陸北部沖,54008,biota biota_fa_cs134 biota_fa_cs137,Off northern Sanriku,,False
+日立・鹿島沖,49095,biota biota_fa_cs134 biota_fa_cs137,Off Hitachi-Kashima,,False
+北海道・青森県沖太平洋,24313,biota biota_fa_cs134 biota_fa_cs137,Pacific off Hokkaido and Aomori Prefecture,,False
+その他海域,13455,biota biota_fa_cs134 biota_fa_cs137,Other sea areas,,False
+房総沖,8862,biota biota_fa_cs134 biota_fa_cs137,Off Boso,,False
+共同漁業権非設定区域内,5711,biota,Inside the zone without common fishery rights,"Zone around Fukushima Daiichi, 1.5 km E-W by 3.5 km N-S (header sheet)",False
+日本太平洋沖合北部,1950,biota biota_fa_cs134 biota_fa_cs137,Northern Japan Pacific offshore,,False
+東京湾,1548,biota_fa_cs134 biota_fa_cs137,Tokyo Bay,,False
+共同漁業権非設定区域との境界線,580,biota,Boundary of the zone without common fishery rights,,False
+福島沖,56,biota,Off Fukushima,"Variant of 福島県沖, probably the same area",False
+その他水域,6,biota_fa_cs134 biota_fa_cs137,Other waters,"Unlike その他海域 (other sea areas), 水域 can include fresh water: check",False

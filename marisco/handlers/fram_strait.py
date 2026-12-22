@@ -76,7 +76,7 @@ def _normalize_2022_25(df: pd.DataFrame) -> pd.DataFrame:
     "Align FS22-25 records (ETH lab only) to the canonical Fram Strait raw schema"
     df = df.rename(columns=_RENAMES)
     if 'Date' not in df.columns: df['Date'] = pd.to_datetime(df[['Year', 'Month', 'Day']]).dt.strftime('%Y-%m-%d')
-    df = _prefix_lab_cols(df, 'ETH', ['I129_at_l', 'I129_at_kg'])
+    df = _prefix_lab_cols(df, 'ETH', ['I129_at_l', 'I129_at_kg', 'U236_at_l', 'U236_at_kg', 'U238_ppb'])
     return df.reindex(columns=RAW_COLS)
 
 # %% #585e1b91
@@ -101,9 +101,9 @@ RECORDS = {  # chkstyle: ignore-node
         "file": "FS2023_i129.csv",
         "adapter": _normalize_2022_25
     },
-    "FS2024_i129": {
-        "zenodo": 20761705,
-        "file": "FS2024_i129.csv",
+    "FS2024_i129_u236": {
+        "zenodo": 23111574,
+        "file": "FS2024_i129_u236.csv",
         "adapter": _normalize_2022_25
     },
     "FS2025_i129": {

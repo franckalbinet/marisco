@@ -132,9 +132,9 @@ Detailed specifications and reference material:
 
 ## Development
 
-`marisco` follows the nbdev workflow: all code lives in notebooks under `nbs/`, and the `marisco/` package is generated from them.
+`marisco` is developed with [fastship](https://ship.fast.ai/): all code lives in notebooks under `nbs/`, and the `marisco/` package is generated from them.
 
-- Edit the notebooks in `nbs/`, then run `nbdev-export` to regenerate the modules and `nbdev-readme` to regenerate this README.
+- Edit the notebooks in `nbs/`, then run `ship-export`. It regenerates the modules and this README.
 - After changing `pyproject.toml` (entry points, dependencies), reinstall the package with `pip install -e .`.
 - The MARIS NetCDF template is generated from `nbs/files/cdl/maris.cdl`. To regenerate it locally, install [NetCDF-C](https://pjbartlein.github.io/REarthSysSci/install_netCDF.html) and run:
 

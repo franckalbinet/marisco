@@ -4,7 +4,6 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "marisco"
-dynamic = ["version"]
 description = "MARIS companion package and tutorials"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,6 +12,7 @@ authors = [{name = "Franck Albinet, Niall Murphy", email = "franckalbinet@gmail.
 keywords = ['nbdev', 'jupyter', 'notebook', 'python', 'netcdf', 'marine', 'radioactivity', 'data']
 classifiers = ["Natural Language :: English", "Intended Audience :: Developers", "Development Status :: 4 - Beta", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3 :: Only"]
 dependencies = ['pandas', 'openpyxl', 'fastcore>=2.1.16', 'rich', 'tqdm', 'netcdf4', 'tomli', 'tomli-w', 'shapely', 'pyzotero', 'jellyfish', 'requests', 'pyarrow', 'gevent>=22.10.2', 'gsw']
+version = "1.12.2"
 
 [project.urls]
 Repository = "https://github.com/franckalbinet/marisco"
@@ -28,9 +28,6 @@ dev = ['fastship', 'ipykernel', 'twine', 'toolslm', 'matplotlib']
 marisco-ingest = "marisco.cli.ingest:main"
 marisco-export = "marisco.cli.export:main"
 marisco-poll = "marisco.cli.poll:main"
-
-[tool.setuptools.dynamic]
-version = {attr = "marisco.__version__"}
 
 [tool.setuptools.packages.find]
 include = ["marisco", "marisco.*"]

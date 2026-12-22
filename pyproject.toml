@@ -18,9 +18,9 @@ dependencies = ['pandas', 'openpyxl', 'fastcore>=2.1.16', 'rich', 'tqdm', 'netcd
 Repository = "https://github.com/franckalbinet/marisco"
 Documentation = "https://franckalbinet.github.io/marisco"
 
-[project.entry-points.nbdev]
-marisco = "marisco._modidx:d"
 
+[project.entry-points.fastship]
+marisco = "marisco._modidx:d"
 [project.optional-dependencies]
 dev = ['nbdev', 'ipykernel', 'twine', 'toolslm', 'matplotlib']
 
@@ -38,5 +38,13 @@ include = ["marisco", "marisco.*"]
 [tool.setuptools.package-data]
 marisco = ["files/lut/*.xlsx", "files/nc/*.nc"]
 
-[tool.nbdev]
-custom_sidebar = true
+[tool.fastship]
+ship-path = "nbs"
+math = "dollars"
+title = "marisco"
+site-url = "https://franckalbinet.github.io/marisco"
+description = "MARIS companion package and tutorials"
+open-graph = true
+twitter-card = true
+toc = true
+toc-depth = 6

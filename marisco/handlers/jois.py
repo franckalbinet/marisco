@@ -6,7 +6,7 @@ __all__ = ['RECORDS', 'status', 'lut_cols', 'META_COLS', 'VAL_COLS', 'U238_PPB_T
            'RenameColsCB', 'ParseDateTimeCB', 'MeltJOISCB', 'ConvertU238CB', 'AddLabCB', 'AddDetectionLimitCB',
            'get_cbs', 'get_attrs', 'encode']
 
-# %% ../../nbs/handlers/jois.ipynb #d541866d
+# %% #d541866d
 from fastcore.all import *
 import pandas as pd, re, zipfile, io
 from ..callbacks import PerGroupCB, Transformer, EncodeTimeCB, SanitizeLonLatCB, RemapCB, AddSampleIDCB
@@ -14,7 +14,7 @@ from ..metadata import GlobAttrsFeeder, BboxCB, DepthRangeCB, TimeRangeCB, KeyVa
 from ..encoders import NetCDFEncoder
 from ..invenio import fetch_file
 
-# %% ../../nbs/handlers/jois.ipynb #585e1b91
+# %% #585e1b91
 RECORDS = {
     2021: {'zenodo': 18880401, 'file': 'annabel-payne/BGOS-JOIS-2021-v1.0.1.zip'},
     2022: {'zenodo': 18880777, 'file': 'annabel-payne/BGOS-JOIS-2022-v1.0.1.zip'},
@@ -24,20 +24,20 @@ RECORDS = {
 
 status = 'Active'
 
-# %% ../../nbs/handlers/jois.ipynb #f981936f
+# %% #f981936f
 def _fetch(rec: dict) -> pd.DataFrame:
     "Download the ZIP file of `rec`, an entry of `RECORDS`, and read the first sheet of the Excel file inside it"
     with zipfile.ZipFile(io.BytesIO(fetch_file(rec['zenodo'], rec['file']))) as z:
         xl_name = next(n for n in z.namelist() if n.lower().endswith(('.xlsx', '.xls')))
         return pd.ExcelFile(io.BytesIO(z.read(xl_name))).parse(sheet_name=0)
 
-# %% ../../nbs/handlers/jois.ipynb #ac122ce2
+# %% #ac122ce2
 def norm_cols(cols  # Column names to normalise
     ) -> list:
     "Normalise column names: strip scale-factor suffixes like ( x 10^7) or (x 10^6)"
     return [re.sub(r'\s*\([^)]*\)\s*', '', c).strip() for c in cols]
 
-# %% ../../nbs/handlers/jois.ipynb #4c1477ef
+# %% #4c1477ef
 def extract_scales(cols  # Column names to scan for scale-factor suffixes
     ) -> dict:
     "Return {col: factor} for columns with `( x 10^N)` suffix in original names, excluding empty-string results"
@@ -45,7 +45,7 @@ def extract_scales(cols  # Column names to scan for scale-factor suffixes
             if (m := re.search(r'\s*\(\s*x\s*10\^(\d+)\)', c)) 
             and (k := re.sub(r'\s*\([^)]*\)\s*', '', c).strip())}
 
-# %% ../../nbs/handlers/jois.ipynb #0534fd98
+# %% #0534fd98
 def apply_scales(
     df,     # DataFrame to modify in place
     scales, # {col: factor} of scale factors to apply
@@ -60,7 +60,7 @@ def apply_scales(
             if c in df.columns and c not in scales: df[c] *= 1e6
     return df
 
-# %% ../../nbs/handlers/jois.ipynb #4f8d0cf6
+# %% #4f8d0cf6
 def load_data():
     "Fetch all JOIS records from Zenodo, align column names, apply scale factors, and return a single `SEAWATER` DataFrame"
     parts = []
@@ -75,7 +75,7 @@ def load_data():
         parts.append(df)
     return {'SEAWATER': pd.concat(parts, ignore_index=True)}
 
-# %% ../../nbs/handlers/jois.ipynb #85a2787d
+# %% #85a2787d
 class RenameNucColsCB(PerGroupCB):
     "Rename U238_ppb and U236_U238 to the {Nuc}_at_{Unit} convention used by other datasets"
     def each_grp(self, grp, df, tfm):
@@ -84,20 +84,20 @@ class RenameNucColsCB(PerGroupCB):
             'unc_U238_ppb': 'unc_U238_at_ppb', 'unc_U236_U238': 'unc_U236_U238_at_ratio',
         }, inplace=True)
 
-# %% ../../nbs/handlers/jois.ipynb #dde34b4e
+# %% #dde34b4e
 lut_cols = {
     "Latitude_degN": "LAT", "Longitude_degE": "LON",
     "Depth_m": "SMP_DEPTH", "Temperature_degC": "TEMP",
     "Salinity_psu": "SAL", "Station": "STATION",
     "sample_number": "SMP_ID_PROVIDER"}
 
-# %% ../../nbs/handlers/jois.ipynb #4a497743
+# %% #4a497743
 class RenameColsCB(PerGroupCB):
     "Map JOIS provider CTD and sample columns to MARIS standard names"
     def __init__(self, lut): store_attr()
     def each_grp(self, grp, df, tfm): df.rename(columns=self.lut, inplace=True)
 
-# %% ../../nbs/handlers/jois.ipynb #e5342c85
+# %% #e5342c85
 class ParseDateTimeCB(PerGroupCB):
     "Combine JOIS Date and Time columns into a single TIME column"
     def __init__(self, col_date="Date",  # Source date column name
@@ -107,7 +107,7 @@ class ParseDateTimeCB(PerGroupCB):
         df["TIME"] = pd.to_datetime(df[self.col_date].astype(str) + "T" + df[self.col_time].astype(str))
         df.drop(columns=[self.col_date, self.col_time], inplace=True)
 
-# %% ../../nbs/handlers/jois.ipynb #909ce60c
+# %% #909ce60c
 # Columns kept as identifiers during the wide-to-long reshape
 META_COLS = ['Cruise', 'STATION', 'SMP_ID_PROVIDER', 'LAT', 'LON',
              'TIME', 'Pressure_dbar', 'SMP_DEPTH', 'TEMP', 'SAL']
@@ -116,7 +116,7 @@ META_COLS = ['Cruise', 'STATION', 'SMP_ID_PROVIDER', 'LAT', 'LON',
 VAL_COLS = ['I129_at_kg', 'I129_at_l', 'U236_at_kg', 'U236_at_l',
             'U238_at_ppb', 'U236_U238_at_ratio']
 
-# %% ../../nbs/handlers/jois.ipynb #32428840
+# %% #32428840
 class MeltJOISCB(PerGroupCB):
     "Reshape JOIS wide nuclide columns to long format with NUCLIDE, UNIT, VALUE, UNC columns"
     def __init__(self,
@@ -136,11 +136,11 @@ class MeltJOISCB(PerGroupCB):
         del out['nuclide_raw']
         tfm.dfs[grp] = out
 
-# %% ../../nbs/handlers/jois.ipynb #5e5ebb16
+# %% #5e5ebb16
 # Convert U-238 from ppb to atoms/kg: ppb * 1e-9 * 1000 * (1/238.05) * 6.02214076e23
 U238_PPB_TO_AT_KG = 2.529_780e15
 
-# %% ../../nbs/handlers/jois.ipynb #ecc0c5dd
+# %% #ecc0c5dd
 class ConvertU238CB(PerGroupCB):
     "Convert U-238 VALUE from ppb to atoms/kg"
     def each_grp(self, grp, df, tfm):
@@ -149,7 +149,7 @@ class ConvertU238CB(PerGroupCB):
         df.loc[m, 'UNC'] *= U238_PPB_TO_AT_KG
         df.loc[m, 'UNIT'] = 'at_kg'
 
-# %% ../../nbs/handlers/jois.ipynb #8b39ea1c
+# %% #8b39ea1c
 # MARIS nuclide IDs confirmed via get_lut('NUCLIDE')
 NUCLIDE_LUT = {'I129': 28, 'U236': 108, 'U238': 64, 'U236_U238': 131}
 
@@ -157,18 +157,18 @@ NUCLIDE_LUT = {'I129': 28, 'U236': 108, 'U238': 64, 'U236_U238': 131}
 UNIT_LUT = {'at_kg': 9, 'at_l': 12, 'at_ratio': 6}
 
 
-# %% ../../nbs/handlers/jois.ipynb #1054a5ee
+# %% #1054a5ee
 class AddLabCB(PerGroupCB):
     "Assing new `LAB` column to ETH's MARIS laboratory id: 345"
     def each_grp(self, grp, df, tfm): df['LAB'] = 345
 
-# %% ../../nbs/handlers/jois.ipynb #787af899
+# %% #787af899
 class AddDetectionLimitCB(PerGroupCB):
     "Assign missing Detection Limit column to MARIS 'Detected value: 1' category"
     def each_grp(self, grp, df, tfm): 
         tfm.dfs[grp] = df.assign(DL=1)
 
-# %% ../../nbs/handlers/jois.ipynb #c2c46a0b
+# %% #c2c46a0b
 def get_cbs() -> list:
     "Callbacks, in pipeline order, that turn raw JOIS data into MARIS-standard DataFrames"
     return [
@@ -184,7 +184,7 @@ def get_cbs() -> list:
         AddSampleIDCB(col_provider='SMP_ID_PROVIDER')
         ]
 
-# %% ../../nbs/handlers/jois.ipynb #5fed230e
+# %% #5fed230e
 # NetCDF global attributes
 JOIS_KEYWORDS = ['Beaufort Sea', 'JOIS', 'I-129', 'U-236', 'U-238', 'radionuclides', 'seawater', 'Arctic']
 
@@ -199,7 +199,7 @@ def get_attrs(tfm):
         KeyValuePairCB('publisher_postprocess_logs', ', '.join(tfm.logs)),
     ])()
 
-# %% ../../nbs/handlers/jois.ipynb #1784dfc3
+# %% #1784dfc3
 def encode(
         dest=None,   # Output NetCDF file path
         src=None,    # Unused; JOIS fetches its data from RECORDS

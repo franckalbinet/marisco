@@ -585,8 +585,8 @@ docs = { 'Onboarding': [ ( 'From setup to your first handler',
                     'Install the tools you need to work on marisco with an AI agent, on macOS, Linux or Windows'),
                   ( 'Stage 2: Find your way',
                     'onboarding/find-your-way.md',
-                    'What the terminal, Git, GitHub, uv and nbdev do in marisco, and your first pull request with the '
-                    'agent'),
+                    'What the terminal, Git, GitHub, uv and fastship do in marisco, and your first pull request with '
+                    'the agent'),
                   ( 'Stage 3: Run a handler on toy data',
                     'onboarding/toy-handler.md',
                     'Run a complete handler on a small made-up seawater dataset, one step at a time, from the '

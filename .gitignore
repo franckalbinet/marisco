@@ -7,7 +7,6 @@ dump/
 _day-to-day.ipynb
 
 *.bak
-.gitattributes
 .last_checked
 .gitconfig
 *.bak

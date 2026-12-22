@@ -80,6 +80,7 @@ sidebar-links = [
     "how-to/writing-a-handler.ipynb",
     "how-to/reconcile-nomenclature.ipynb",
     "how-to/explore-nc.ipynb",
+    "how-to/releasing.ipynb",
   ] },
   { text = "Data Reference", children = [
     "reference/reporting-template.ipynb",

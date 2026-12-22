@@ -120,6 +120,7 @@ Practical walkthroughs for common tasks:
 - [Writing a new handler](https://franckalbinet.github.io/marisco/how-to/writing-a-handler.html): step-by-step guide to adding a new data provider to the MARISCO pipeline
 - [Nomenclature reconciliation](https://franckalbinet.github.io/marisco/how-to/reconcile-nomenclature.html): repeatable procedure for mapping provider names (nuclides, species, units, ...) to MARIS standard identifiers
 - [Explore a MARIS NetCDF file](https://franckalbinet.github.io/marisco/how-to/explore-nc.html): step-by-step guide to reading a MARIS NetCDF file: global metadata, group structure, lookup tables and nomenclatures, and each sample-type dataset as a [pandas](https://pandas.pydata.org) DataFrame
+- [Releasing marisco](https://franckalbinet.github.io/marisco/how-to/releasing.html): how a maintainer publishes a new version: changelog, GitHub release, PyPI upload and version bump
 
 ### Reference
 

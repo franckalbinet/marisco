@@ -19,6 +19,33 @@ resolution-markers = [
 ]
 
 [[package]]
+name = "aidialog"
+version = "0.0.51"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" } },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/67/9d/b5a02ebcb5eb0c8d61bf2efe4fa2ef4ad4d3571eabcdf1aac3b418b6bf46/aidialog-0.0.51.tar.gz", hash = "sha256:023306e10573e6da2ab5931e7879442a79e4073e80aa8d80f3405c8cefd50e8c", size = 46398, upload-time = "2026-12-22T04:11:30.905Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/28/34/cbb993e89b1c1ffe3eb32924f5401d3988c001c155230f3b3dd2669f07a5/aidialog-0.0.51-py3-none-any.whl", hash = "sha256:ae4b1143305e0226c8efb059f4db39c872ec6cdc2f9c1164e9b4315e7cea5d7a", size = 46404, upload-time = "2026-12-22T04:11:28.444Z" },
+]
+
+[[package]]
+name = "aihist"
+version = "0.1.20"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "aidialog" },
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" } },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e1/f7/ad1c981c1c92dff1ac294008192b2675c83361608767ab93264c0f4e0aa9/aihist-0.1.20.tar.gz", hash = "sha256:944ca437efd049ed73028e8b2665b3ffbc09d28f2a0793dc610ee423738acdc2", size = 81451, upload-time = "2026-12-21T05:09:19.608Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b8/e6/7d2806ad8c51453c1a887fe8c30d96e55308b0ec84b0130428608a61ec11/aihist-0.1.20-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:9d9b5c83bcd4f2190a3a8bdfab4304ca31d773a0b58e706b69ef2673d6ac8d34", size = 3536730, upload-time = "2026-12-21T05:09:15.139Z" },
+    { url = "https://files.pythonhosted.org/packages/69/ff/278f38db99d6d1dd1e5b202031d84544787f68e0472b59a7d32fa9ef61a8/aihist-0.1.20-cp311-abi3-manylinux_2_31_aarch64.whl", hash = "sha256:6c522be05b4db6fa2e44ab76dd1db5cb0f90977a96eaeda80966a01b9d0f4a1f", size = 3353884, upload-time = "2026-12-21T05:09:16.835Z" },
+    { url = "https://files.pythonhosted.org/packages/dc/e1/09a85dc5ea6b8c172a2d7670c280d669a1a9fe5b8c0768989ac68d4e8203/aihist-0.1.20-cp311-abi3-manylinux_2_31_x86_64.whl", hash = "sha256:01b1e714eb4637017bcf60ee141f43548753cdb59b550a3e75dd4c8a2310d538", size = 3516144, upload-time = "2026-12-21T05:09:18.384Z" },
+]
+
+[[package]]
 name = "anyio"
 version = "4.15.1"
 source = { registry = "https://pypi.org/simple" }
@@ -123,10 +150,10 @@ version = "1.6.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "colorama", marker = "os_name == 'nt'" },
-    { name = "importlib-metadata", marker = "python_full_version < '3.10.2'" },
+    { name = "importlib-metadata", marker = "python_full_version < '3.10.2' or python_full_version >= '3.11'" },
     { name = "packaging" },
     { name = "pyproject-hooks" },
-    { name = "tomli", marker = "python_full_version < '3.11'" },
+    { name = "tomli" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/bd/67/4898a44ea4f3f8e213b0954ec0aa0a16971d62a6212d6ea3931e97115b99/build-1.6.1.tar.gz", hash = "sha256:51cc11666391ab6f092070437ac747002ff46f3e4113a3622177ee6b488bfc53", size = 113427, upload-time = "2026-09-10T07:56:00.417Z" }
 wheels = [
@@ -508,7 +535,8 @@ version = "0.0.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ast-grep-py" },
-    { name = "fastcore" },
+    { name = "fastcore", version = "2.2.31", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/92/de/7a3c6b900594944dbc89b7cce1c6d58a5fac56971171405f4749f757025d/codesigs-0.0.3.tar.gz", hash = "sha256:6786f9652ffdd6ea481697fb7baecd5b44ed6d5bf52fda529b76e5c8ee79d8d4", size = 9177, upload-time = "2026-06-22T04:02:22.396Z" }
 wheels = [
@@ -910,14 +938,44 @@ wheels = [
 name = "execnb"
 version = "0.3.3"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.11' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "(python_full_version < '3.11' and platform_machine != 'ARM64') or (python_full_version < '3.11' and sys_platform != 'win32')",
+]
 dependencies = [
-    { name = "fastcore" },
-    { name = "ipython", version = "8.39.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "ipython", version = "9.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "fastcore", version = "2.2.31", source = { registry = "https://pypi.org/simple" } },
+    { name = "ipython", version = "8.39.0", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/96/0a/157a22ca0728856bb654ecf7da49cc0398307edec292f45a11467d10a321/execnb-0.3.3.tar.gz", hash = "sha256:d026b7e507e1acd13205d61ff4a0a5e6d0498ce3c395aefd87c5b4a0e1875aed", size = 15883, upload-time = "2026-08-25T01:23:27.918Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/e0/b2/532b4335fd03d9213579de37352ff7db16fc8874b4b4a5d58977b6124d04/execnb-0.3.3-py3-none-any.whl", hash = "sha256:0f55c824a8f98c58b43bd107071c23bc873a70f298fce737d6b3bb85546c576e", size = 14611, upload-time = "2026-08-25T01:23:26.674Z" },
+]
+
+[[package]]
+name = "execnb"
+version = "0.4.4"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.11.*' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
+dependencies = [
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" } },
+    { name = "ipycore" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/db/ab/fac1bbaf73ca978f060090409fd0551fc67aa44677a59a2cd3767186219a/execnb-0.4.4.tar.gz", hash = "sha256:fdb2b96b71efabde740ba63af71a018eae1d307589d4ca9a3437220ed1bceea6", size = 19252, upload-time = "2026-12-21T04:52:29.778Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/15/72/d2f11340ba279f3d080bdcbd3e2b805f0cb185e7c58155e9d3575b0a7b28/execnb-0.4.4-py3-none-any.whl", hash = "sha256:d5b0c44fef1e7f9eff700ff080544e21f9dd5ca7cd20355eb6032fb04ab3aa0e", size = 15025, upload-time = "2026-12-21T04:52:28.849Z" },
 ]
 
 [[package]]
@@ -930,20 +988,105 @@ wheels = [
 ]
 
 [[package]]
+name = "fast5ever"
+version = "0.1.8"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" } },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a3/7f/7876063f7d65c7d445fb9837a3251fae3c240f7197a432635cfaf0b8c8f5/fast5ever-0.1.8.tar.gz", hash = "sha256:f24fa979f65d84fd242e32a000016b41484a9e9ebbdbf42d6edd575fa62a0e29", size = 34154, upload-time = "2026-12-21T04:54:42.956Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/83/ce/7c825110d1e599ba92e51d7e5da42fe74a390b0a5aebd164cbdec0366756/fast5ever-0.1.8-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:f3131921f9116592f40c11dc56fdbe9ecde83af3bbe4da285a378962f65a87c5", size = 630408, upload-time = "2026-12-21T04:54:38.932Z" },
+    { url = "https://files.pythonhosted.org/packages/78/b1/fb40951734c135b451cbdfdc7f977d549e48753700cb5da347ea044bc056/fast5ever-0.1.8-cp311-abi3-manylinux_2_31_aarch64.whl", hash = "sha256:f82e463e20829dca517b19d11272aa2f452c245875230aaf099b07b701371bb2", size = 547881, upload-time = "2026-12-21T04:54:40.362Z" },
+    { url = "https://files.pythonhosted.org/packages/70/27/6837b41c54ddf83fa8b4391a10a7bd33aac9ddcb573fcafcfef10f4cbfa4/fast5ever-0.1.8-cp311-abi3-manylinux_2_31_x86_64.whl", hash = "sha256:e412f30f1af46b7d23cf2a120cde252e09ef73b209dee3c27494bec72482e926", size = 558605, upload-time = "2026-12-21T04:54:41.736Z" },
+]
+
+[[package]]
+name = "fastaudit"
+version = "0.2.10"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version == '3.11.*' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
+dependencies = [
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" } },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/2e/fc/e26b26f389198a7c01b5312c457bef60a2d1e539871908509815c37684f7/fastaudit-0.2.10.tar.gz", hash = "sha256:01e811073910fc66462d5ea835bdb27f66efaaf65646c9f7ea9a876de513b42a", size = 28100, upload-time = "2026-09-09T12:01:03.839Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e1/69/8cdfdd04fbcef4cc416f77cd9d3385e730575ec72555eb3b4909f93b36ab/fastaudit-0.2.10-py3-none-any.whl", hash = "sha256:89c2f90e72abb50a5bbd7e09a1fd1de93ca78553ed3fa73b45a03f86dba2c787", size = 17766, upload-time = "2026-09-09T12:01:02.194Z" },
+]
+
+[[package]]
+name = "fastaudit"
+version = "0.2.12"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
+dependencies = [
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" } },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/63/3e/f54c23f27e5ec8d356f231efc7f48885c5f8e643c133cd05560fbef12739/fastaudit-0.2.12.tar.gz", hash = "sha256:91fc8c561d7c17333f00ff48a2e8c381af67c09fe8a1a98764582a8b128799b2", size = 28546, upload-time = "2026-12-22T04:19:00.007Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/38/4e/a0e1379d22d42c832cdb0388321dea8bb002f73cff354fbed8ebb3550349/fastaudit-0.2.12-py3-none-any.whl", hash = "sha256:c9acf827e0da68597e1ae9014ae008b3585d97efce760ddfc58e01ca64e7be74", size = 20016, upload-time = "2026-12-22T04:18:58.002Z" },
+]
+
+[[package]]
 name = "fastcore"
 version = "2.2.31"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.11' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "(python_full_version < '3.11' and platform_machine != 'ARM64') or (python_full_version < '3.11' and sys_platform != 'win32')",
+]
 sdist = { url = "https://files.pythonhosted.org/packages/00/87/30cef04128745e5a2ec955ab36b6bfa80b93e3b413a0d98d17462eb6cc99/fastcore-2.2.31.tar.gz", hash = "sha256:62de191c966cbde4cf59a515cef6ab09a9a7063f0c8a008e1bf7a931409d491a", size = 146245, upload-time = "2026-09-28T07:18:31.688Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/63/81/14a0080baf301eecc010a16757a8f47c74fab13ecf80e97e1a99d1bf4115/fastcore-2.2.31-py3-none-any.whl", hash = "sha256:32181ecf81f67a9a27f376e8dd2e97ddd48f36c08b43199d81113cfc6316b4b7", size = 152867, upload-time = "2026-09-28T07:18:29.277Z" },
 ]
 
 [[package]]
+name = "fastcore"
+version = "2.3.32"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.11.*' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
+sdist = { url = "https://files.pythonhosted.org/packages/12/ea/a235c3ce0bbdc8715a3d8f6e5df7146c913332f1f3960bccbf8ba3814d6f/fastcore-2.3.32.tar.gz", hash = "sha256:bef0c4331c7c5eb8256fbaa9615e3de31d728809e47122e8b4e648731b76eb7f", size = 167904, upload-time = "2026-12-22T04:10:43.004Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c5/54/649962be18573d2b40cbb8e23d34899da903a3c5666a2d5453c9aa4e28b0/fastcore-2.3.32-py3-none-any.whl", hash = "sha256:3d93b0a00d3e49ab74c37d3507bc9bff0693ac7308035b1dd71984bd5aaa8078", size = 176473, upload-time = "2026-12-22T04:10:41.048Z" },
+]
+
+[[package]]
 name = "fastgit"
 version = "0.1.4"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.11' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "(python_full_version < '3.11' and platform_machine != 'ARM64') or (python_full_version < '3.11' and sys_platform != 'win32')",
+]
 dependencies = [
-    { name = "fastcore" },
+    { name = "fastcore", version = "2.2.31", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/63/10/e8c58e210d28d8aebe2eef99186861ea1eabf7ff0c81c22f6cc84f098bfb/fastgit-0.1.4.tar.gz", hash = "sha256:a54c00f31157501007d57181bf0df12740c2bb6dda2d5527fce8dd234157a2e4", size = 9912, upload-time = "2026-09-15T00:35:08.59Z" }
 wheels = [
@@ -951,12 +1094,121 @@ wheels = [
 ]
 
 [[package]]
+name = "fastgit"
+version = "0.1.6"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.11.*' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
+dependencies = [
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" } },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/34/6e/d60a7c5d9de93c481a8ae494b5b6b78f6bf9fc6f0e8defc453f81d7d16f0/fastgit-0.1.6.tar.gz", hash = "sha256:c568b7cdffab5d1a8675f9defd7273f70d4b8ed2e8e8eed3f30bb5c1d3518074", size = 10031, upload-time = "2026-11-28T19:05:14.337Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/38/da/dc5305afcb3f04d121a1d2166d2d26b41284d6f9f11531b00ae6a80e9222/fastgit-0.1.6-py3-none-any.whl", hash = "sha256:0b227754658fdf34c9b3820454f5f0169bd7143cd2b9ce25b7e87e2ddfa53c6e", size = 10810, upload-time = "2026-11-28T19:05:13.361Z" },
+]
+
+[[package]]
+name = "fastpylight"
+version = "0.1.19"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/88/ec/7134903a55fdb77f64abd937b3a1d451a5b64279686964ea74d368187e04/fastpylight-0.1.19.tar.gz", hash = "sha256:51559236a0665694a62ac7751e593cc266dd8826377e8c34d43fc9b9c89e11ef", size = 29251, upload-time = "2026-10-05T07:44:11.185Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/94/d6/0955da4d628917f8abe38b6ea146506a2b230084c1011328acd0dcda94fe/fastpylight-0.1.19-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:f5ca05fb2450a240c732cd210d2b577dc4cd1eb659c45245eedbd02fbf743299", size = 8385339, upload-time = "2026-10-05T07:43:57.997Z" },
+    { url = "https://files.pythonhosted.org/packages/53/01/26c1c95403ce74924449be40940f740cbb033ab9431e0ceec28f208f61cf/fastpylight-0.1.19-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:80739ee32b420e053a074ea51c0d6645c48fa6c52a1fa4c4020b06478c6405ca", size = 8069243, upload-time = "2026-10-05T07:43:59.649Z" },
+    { url = "https://files.pythonhosted.org/packages/57/7c/11b0b0ed6b85ed36b4843b240f6f3a886271cb1de75ea83758176a5b268b/fastpylight-0.1.19-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:e0e20a389cd86f7416ed065dcb45afe5b20229cd1be919d996adf8f5544430f4", size = 8385650, upload-time = "2026-10-05T07:44:01.2Z" },
+    { url = "https://files.pythonhosted.org/packages/c5/e6/594581b7ed8d0cddd6a89494e3344de0ac6caa601417a02c9ff578230d88/fastpylight-0.1.19-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:33fd5b05a1ab2bde56b1eb07efd12dd0cf92e6542d3f455d7d211ab4f7775a4a", size = 8069157, upload-time = "2026-10-05T07:44:02.663Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/27/467a90f1baf514ab5bfd61eb0aa40bd11f63fa3c4dbabbcdebc7e2020f0b/fastpylight-0.1.19-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:60afbd7a0fe2dcc6f4d5f321d867ebdb0a5b2449aef31281a4da4b6608df4392", size = 8385450, upload-time = "2026-10-05T07:44:04.791Z" },
+    { url = "https://files.pythonhosted.org/packages/51/0c/0697388f68f3e65ce6cd1aa39b61e3bed93feac395a2e88bd1d1696f5c4c/fastpylight-0.1.19-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:8091f166d3f3849d52cd416f261c2a05f1ce3eaebf1cdd49af9663d0739fed68", size = 8068445, upload-time = "2026-10-05T07:44:06.425Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/60/adba735669b086be893be8559e4e6eb294ad908a0643f09d7a9be8bb0e48/fastpylight-0.1.19-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:c2e2df43c4a0990cfc8dccb4c3fac5127e4f8c4b108ae0c807c094e562d3fdef", size = 8385438, upload-time = "2026-10-05T07:44:08.002Z" },
+    { url = "https://files.pythonhosted.org/packages/60/b5/08df62ce15093f9fe11c6f34dabae430992cb811923139b92c1b320268a4/fastpylight-0.1.19-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:6d276080f057ad9ac7d4242e62699afe2becbeeb7d7dcee6cc17881dc84eaae7", size = 8068796, upload-time = "2026-10-05T07:44:10.007Z" },
+]
+
+[[package]]
+name = "fastship"
+version = "0.1.12"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.11' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "(python_full_version < '3.11' and platform_machine != 'ARM64') or (python_full_version < '3.11' and sys_platform != 'win32')",
+]
+dependencies = [
+    { name = "build" },
+    { name = "fastcore", version = "2.2.31", source = { registry = "https://pypi.org/simple" } },
+    { name = "fastgit", version = "0.1.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "ghapi", version = "2.1.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "nbdev" },
+    { name = "packaging" },
+    { name = "pyyaml" },
+    { name = "tomli" },
+    { name = "twine" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/02/0d/08b14f4b4118fb48bd23e429dd48ead5615efe9482b006baf14b303f6e2c/fastship-0.1.12.tar.gz", hash = "sha256:0684332ef72c60a9a578ab684a5f582516bc1f2095470d8487c65ac3749e8699", size = 42105, upload-time = "2026-11-23T01:04:36.536Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/31/5b/6d20c7c75f78d1b4d06a267b137c19571dbdfe85884d5b5abe7f7e86ae0d/fastship-0.1.12-py3-none-any.whl", hash = "sha256:79aa22b92add82eff6a83d2330f9f7e75c90c73374f1599c8238c67666ddce32", size = 36707, upload-time = "2026-11-23T01:04:35.367Z" },
+]
+
+[[package]]
+name = "fastship"
+version = "0.1.40"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.11.*' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
+dependencies = [
+    { name = "aidialog" },
+    { name = "aihist" },
+    { name = "execnb", version = "0.4.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "fast5ever" },
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" } },
+    { name = "fastgit", version = "0.1.6", source = { registry = "https://pypi.org/simple" } },
+    { name = "ghapi", version = "2.1.11", source = { registry = "https://pypi.org/simple" } },
+    { name = "mdhtml", extra = ["fill", "hl"] },
+    { name = "packaging" },
+    { name = "pagefind", extra = ["bin"] },
+    { name = "pyskills" },
+    { name = "pyyaml" },
+    { name = "tomlkit" },
+    { name = "watchdog" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/95/87/4d16cba71e9a9280dd436a51b9f360baf76b74ef6f14247f61fb1c63550a/fastship-0.1.40.tar.gz", hash = "sha256:a83f722a5268ad4078af9ceb8810559e28d165f906d894107bd86677f79e83ce", size = 168481, upload-time = "2026-12-22T04:10:41.922Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d8/77/043db1e8c9f4e4e881d876096b07a5f7d8433e997faeba2fd76886a449a3/fastship-0.1.40-py3-none-any.whl", hash = "sha256:3386c2f13b615c7f8beccd12bc1a450cc1f45c2cdae15ff91f0fa4c1f3985779", size = 169993, upload-time = "2026-12-22T04:10:40.531Z" },
+]
+
+[[package]]
 name = "fastspec"
 version = "0.2.5"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.11' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "(python_full_version < '3.11' and platform_machine != 'ARM64') or (python_full_version < '3.11' and sys_platform != 'win32')",
+]
 dependencies = [
-    { name = "fastcore" },
-    { name = "fasttransport" },
+    { name = "fastcore", version = "2.2.31", source = { registry = "https://pypi.org/simple" } },
+    { name = "fasttransport", version = "0.0.4", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/44/07/5174ddc253295afa771ff9eb05508adf22fda97775e37c3193229ee93d4a/fastspec-0.2.5.tar.gz", hash = "sha256:a5d32aff8a2c9dfd7db333b94b1126f3ff7d0fe0c61ae54da3f2197392af3ffa", size = 30263, upload-time = "2026-09-21T07:09:30.776Z" }
 wheels = [
@@ -964,16 +1216,74 @@ wheels = [
 ]
 
 [[package]]
+name = "fastspec"
+version = "0.2.17"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.11.*' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
+dependencies = [
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" } },
+    { name = "fasttransport", version = "0.0.8", source = { registry = "https://pypi.org/simple" } },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/45/2e/88a3de6d884fb5c1f64b06ed2444f7baa99a062e4031711db5da8778e5a3/fastspec-0.2.17.tar.gz", hash = "sha256:efbdf95f873d022f4d35d9bd96f2a9c8720b7434e3d76b461e55152d7579d14b", size = 30988, upload-time = "2026-12-21T19:25:32.859Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0d/10/03cb7f5858a8cbbdc5324f29926746c3019f35febdfac934e76d881dbf52/fastspec-0.2.17-py3-none-any.whl", hash = "sha256:14074e3b0552275a089bf99c4124a0f0cf735d17ad4add60d97ac9e7a7365c1e", size = 28380, upload-time = "2026-12-21T19:25:27.379Z" },
+]
+
+[[package]]
 name = "fasttransport"
 version = "0.0.4"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.11' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "(python_full_version < '3.11' and platform_machine != 'ARM64') or (python_full_version < '3.11' and sys_platform != 'win32')",
+]
 dependencies = [
-    { name = "fastcore" },
+    { name = "fastcore", version = "2.2.31", source = { registry = "https://pypi.org/simple" } },
     { name = "httpx2" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/a2/c0/62b63e2857c4da9121f4cd257ceb2cbb0257471528338191f62e2c8cd2f3/fasttransport-0.0.4.tar.gz", hash = "sha256:4bfe0567c926f95f9449b14d58634d34dca5139d75671ade08ebb8bbdf2ec942", size = 13628, upload-time = "2026-09-03T01:19:52.006Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/59/77/279d27ca62b3980c6d55b95a642abcc23e48fcf4624bd4e893ce9197f94d/fasttransport-0.0.4-py3-none-any.whl", hash = "sha256:0cbd1fa9aa4ba3aedd7fdc525bb7796004a35ced854d5d4770f9ba0f133d8f85", size = 13328, upload-time = "2026-09-03T01:19:50.993Z" },
+]
+
+[[package]]
+name = "fasttransport"
+version = "0.0.8"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.11.*' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
+dependencies = [
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" } },
+    { name = "httpx2" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/68/fd/46fcca6e6ddb0b27b6af09fdcccabb4974ebd0a99c672fe44c9ba86e2452/fasttransport-0.0.8.tar.gz", hash = "sha256:eb46f8cb05a55323f26633db037f2de327e5b2063e1e7353cdff6899e3c544e4", size = 17360, upload-time = "2026-12-22T04:09:51.784Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/68/8a/32385083ab95651b124e38c076408f4c97c09ce3b0eb8aedffb37e35433d/fasttransport-0.0.8-py3-none-any.whl", hash = "sha256:dbd932f1778fe387b187f33e8695e27d14f32f78579c0de1a304bd4847cd7d7a", size = 15204, upload-time = "2026-12-22T04:09:50.915Z" },
 ]
 
 [[package]]
@@ -1218,15 +1528,47 @@ wheels = [
 name = "ghapi"
 version = "2.1.4"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.11' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "(python_full_version < '3.11' and platform_machine != 'ARM64') or (python_full_version < '3.11' and sys_platform != 'win32')",
+]
 dependencies = [
-    { name = "fastcore" },
-    { name = "fastspec" },
-    { name = "fasttransport" },
-    { name = "tomli", marker = "python_full_version < '3.11'" },
+    { name = "fastcore", version = "2.2.31", source = { registry = "https://pypi.org/simple" } },
+    { name = "fastspec", version = "0.2.5", source = { registry = "https://pypi.org/simple" } },
+    { name = "fasttransport", version = "0.0.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "tomli" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/d7/87/06f5a2f26567b5d6360fbc74dfb2af49b08c664958e89ce4a1aeaa4999c2/ghapi-2.1.4.tar.gz", hash = "sha256:100893f3ded361b2c063607d85b035ca74ad93e71e1788837c55a3972bdad733", size = 390775, upload-time = "2026-09-20T22:51:49.389Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/bb/39/fa98108d2ce7a67cdec9d6b1a1d452c41a3caa6879a7ca407422ce37b8b1/ghapi-2.1.4-py3-none-any.whl", hash = "sha256:a2256802663bab9f979cad38da194eb540221cb02e069b554b22ce0a0ddb7ddc", size = 391662, upload-time = "2026-09-20T22:51:47.637Z" },
+]
+
+[[package]]
+name = "ghapi"
+version = "2.1.11"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.11.*' and platform_machine == 'ARM64' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and platform_machine != 'ARM64' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
+dependencies = [
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" } },
+    { name = "fastspec", version = "0.2.17", source = { registry = "https://pypi.org/simple" } },
+    { name = "fasttransport", version = "0.0.8", source = { registry = "https://pypi.org/simple" } },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/88/fe/bc4858e3ed415dd90c458cb2fa7e1c7b2aab562bd002ea83489dfbeb63b3/ghapi-2.1.11.tar.gz", hash = "sha256:8cf112f75b473b26c8367188bbd8f0db117206b20ea87b11a4b2983e8296e8d8", size = 407854, upload-time = "2026-12-21T19:28:12.973Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/bb/69/4b5fcc6ced33b0336fd54a5f658f0d1a9f4281ff38e2a153240970bb963d/ghapi-2.1.11-py3-none-any.whl", hash = "sha256:098a5729002ac70c86105b54f3118406a98e4f9f873412e6c8416e559baa36b2", size = 409195, upload-time = "2026-12-21T19:28:08.627Z" },
 ]
 
 [[package]]
@@ -1502,6 +1844,19 @@ wheels = [
 ]
 
 [[package]]
+name = "ipycore"
+version = "0.1.5"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" } },
+    { name = "jety" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/be/26/73bafb4ee6dbb088691c4497c23b9a7a96af324e9239ed16c23323bfda88/ipycore-0.1.5.tar.gz", hash = "sha256:ce7b41be429e983b24a8b3229adb0f3ad1ff93e4dc633904784284dd39be3c19", size = 110780, upload-time = "2026-12-22T04:11:28.244Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/20/97/6091213a8f8c64b417914970e82cda310305268fcb9791c23879b7695900/ipycore-0.1.5-py3-none-any.whl", hash = "sha256:e9a7edb2ca7313d8b5a8068360f16c4d409bd39453dd742b684e872e80dd9968", size = 77518, upload-time = "2026-12-22T04:11:27.04Z" },
+]
+
+[[package]]
 name = "ipykernel"
 version = "7.3.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1732,6 +2087,18 @@ wheels = [
 ]
 
 [[package]]
+name = "jety"
+version = "0.1.4"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" } },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/5b/c4/7898eccf78d480d97ed0eb68f73f73654daefd16eba1c63851560d0fb5ed/jety-0.1.4.tar.gz", hash = "sha256:b648e90300795bac6147a532bd249a96e67cb67e2fa01c6a89e0d5e2bedd4eb9", size = 39914, upload-time = "2026-12-22T04:10:16.752Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d1/df/cdcb0e8fb4e3cff8201c84605505349e0d2fbe00a544862afb9fe2858ee8/jety-0.1.4-py3-none-any.whl", hash = "sha256:9f104a6ce9dedea27674b449ba29b571fcef66e0532f3de6830985298c5a63e1", size = 21979, upload-time = "2026-12-22T04:10:15.579Z" },
+]
+
+[[package]]
 name = "jupyter-client"
 version = "8.10.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1931,7 +2298,8 @@ wheels = [
 name = "marisco"
 source = { editable = "." }
 dependencies = [
-    { name = "fastcore" },
+    { name = "fastcore", version = "2.2.31", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "gevent" },
     { name = "gsw", version = "3.6.20", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "gsw", version = "3.6.23", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
@@ -1953,10 +2321,11 @@ dependencies = [
 
 [package.optional-dependencies]
 dev = [
+    { name = "fastship", version = "0.1.12", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "fastship", version = "0.1.40", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "ipykernel" },
     { name = "matplotlib", version = "3.10.9", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "matplotlib", version = "3.11.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "nbdev" },
     { name = "toolslm" },
     { name = "twine" },
 ]
@@ -1964,12 +2333,12 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastcore", specifier = ">=2.1.16" },
+    { name = "fastship", marker = "extra == 'dev'" },
     { name = "gevent", specifier = ">=22.10.2" },
     { name = "gsw" },
     { name = "ipykernel", marker = "extra == 'dev'" },
     { name = "jellyfish" },
     { name = "matplotlib", marker = "extra == 'dev'" },
-    { name = "nbdev", marker = "extra == 'dev'" },
     { name = "netcdf4" },
     { name = "openpyxl" },
     { name = "pandas" },
@@ -2175,6 +2544,32 @@ wheels = [
 ]
 
 [[package]]
+name = "mdhtml"
+version = "0.1.61"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "aidialog" },
+    { name = "aihist" },
+    { name = "fast5ever" },
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" } },
+    { name = "pyyaml" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/d4/d6/ddc09e744da7679e17c8216786d91cc45a4a4f0f3a0877e68d9285c5ea01/mdhtml-0.1.61.tar.gz", hash = "sha256:6f777ac9fa6983164d0b6243264c44105af0439c79617611922e3f099377a0f1", size = 569667, upload-time = "2026-12-22T04:13:55.728Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/46/40/0ab0b72fb537c72855fa87c36ae57e369d35b747b6684fc67c507fd9cdc4/mdhtml-0.1.61-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:76ca71fc42e370c697a07da7f9d992e19a9e99fd0b5b01c00a5559fe6817a1a4", size = 1366052, upload-time = "2026-12-22T04:13:50.954Z" },
+    { url = "https://files.pythonhosted.org/packages/35/58/f1fdd831d67a693118a1402a70cb9268167f867edad1a1cbf897ca952178/mdhtml-0.1.61-cp311-abi3-manylinux_2_31_aarch64.whl", hash = "sha256:a07ea9f3c0b9c29c1e959502e23b5a3444ac4de499adcf2d3c98aa39eb1a9a3b", size = 1238614, upload-time = "2026-12-22T04:13:52.87Z" },
+    { url = "https://files.pythonhosted.org/packages/27/2c/c98c68f474e2551101d45ee0cd8d8cf3589f66fb260d1cd0712a93b6190c/mdhtml-0.1.61-cp311-abi3-manylinux_2_31_x86_64.whl", hash = "sha256:7569920658a7b9c060799dbf3ccfe781f9edf7c384fd67c18892cf67b45dd64a", size = 1299702, upload-time = "2026-12-22T04:13:54.499Z" },
+]
+
+[package.optional-dependencies]
+fill = [
+    { name = "execnb", version = "0.4.4", source = { registry = "https://pypi.org/simple" } },
+]
+hl = [
+    { name = "fastpylight" },
+]
+
+[[package]]
 name = "mdurl"
 version = "0.1.2"
 source = { registry = "https://pypi.org/simple" }
@@ -2194,24 +2589,24 @@ wheels = [
 
 [[package]]
 name = "nbdev"
-version = "3.3.25"
+version = "3.3.28"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "asttokens" },
     { name = "astunparse" },
     { name = "build" },
-    { name = "execnb" },
-    { name = "fastcore" },
-    { name = "fastgit" },
-    { name = "ghapi" },
+    { name = "execnb", version = "0.3.3", source = { registry = "https://pypi.org/simple" } },
+    { name = "fastcore", version = "2.2.31", source = { registry = "https://pypi.org/simple" } },
+    { name = "fastgit", version = "0.1.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "ghapi", version = "2.1.4", source = { registry = "https://pypi.org/simple" } },
     { name = "pyyaml" },
     { name = "setuptools" },
-    { name = "tomli", marker = "python_full_version < '3.11'" },
+    { name = "tomli" },
     { name = "watchdog" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3c/fa/d80fb6b061023677bb88a8d59ac1ebefb74ad9add37d7c1211a01d56dbba/nbdev-3.3.25.tar.gz", hash = "sha256:cd48c235d18e5d53128f82c676cdb9a3f66f084ef05e48e8d4b9f56b3832d80d", size = 91478, upload-time = "2026-10-05T08:31:15.544Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/74/6a/a06b5c71e04fff57fce1f4a6f56d103a03e10c1afbac1ec1e080cf680bea/nbdev-3.3.28.tar.gz", hash = "sha256:207fcf1ce431ca69d28a98473adf593ee032a2daa21f8d0750b9af53f1a4ec04", size = 93754, upload-time = "2026-11-02T00:34:52.112Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ab/ce/d0cfdd1bc8338285ae26db62771450b4c2b05f5befe81819f77789d8dc06/nbdev-3.3.25-py3-none-any.whl", hash = "sha256:9912cba878b0919aa40b0fd8e4f1ddcfabf186ea877b52f77b6dd75677312288", size = 95596, upload-time = "2026-10-05T08:31:13.906Z" },
+    { url = "https://files.pythonhosted.org/packages/19/a8/077a2f8f196a2b2c32127cd3ffe573ef1ab0bb1ddda890e0d2d233069b92/nbdev-3.3.28-py3-none-any.whl", hash = "sha256:55a7f3ab5c52780626fe2c01daeeb4a956b3e3da38b4f9026cea977f6719192a", size = 96792, upload-time = "2026-11-02T00:34:50.483Z" },
 ]
 
 [[package]]
@@ -2580,6 +2975,33 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz", hash = "sha256:94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79", size = 313412, upload-time = "2026-08-04T18:15:28.737Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/63/34/ba1c580383c9eada3711951fef0795c80b829a078d72188184bcab9dd527/packaging-26.3-py3-none-any.whl", hash = "sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c", size = 129956, upload-time = "2026-08-04T18:15:27.159Z" },
+]
+
+[[package]]
+name = "pagefind"
+version = "1.6.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/37/d0/911ef8922cb5035b2ea53b045c99cc03cbe8916b0238d26cd6d241b0144c/pagefind-1.6.0.tar.gz", hash = "sha256:744864df19d4dc0d75873ec9117e67328a1aaa208151c7acfca5fab03dcc41d8", size = 77717, upload-time = "2026-11-01T11:30:28.636Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e5/5d/73cac7ac098267a65810cc46cac0c96bee7d189d289b3bd75ad0d75b19a7/pagefind-1.6.0-py3-none-any.whl", hash = "sha256:c1ab35dd3573f95a8d8f25f9ffac30db8829577b5945641d1bdbf60620a3bd5c", size = 10239, upload-time = "2026-11-01T11:30:03.039Z" },
+]
+
+[package.optional-dependencies]
+bin = [
+    { name = "pagefind-bin" },
+]
+
+[[package]]
+name = "pagefind-bin"
+version = "1.6.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a9/16/5e95a899696f298643a3f22d712a8a4c19814bd1bedf8b36a3f92faa60b1/pagefind_bin-1.6.0-py3-none-macosx_12_0_arm64.whl", hash = "sha256:9d8f127fa574bf3d06a08ca437f45ade03f9ddfafe08dcb1c804b0145b8cb37b", size = 4554344, upload-time = "2026-11-01T11:30:05.544Z" },
+    { url = "https://files.pythonhosted.org/packages/82/be/91e2bb698e59ab7ba543b7913e9e3d093ef666ead2244ce0c8170edc3e2a/pagefind_bin-1.6.0-py3-none-macosx_12_0_x86_64.whl", hash = "sha256:5f55c560e75431f40b0b89ed1d1c89df74dc7e8a90782ce9385ce495fbfba5a2", size = 4630761, upload-time = "2026-11-01T11:30:07.646Z" },
+    { url = "https://files.pythonhosted.org/packages/c8/1a/17c5d1e8d63ee352266ff94726372b6ef2f7f04bd5ec2c376c1c444a6e7e/pagefind_bin-1.6.0-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64.whl", hash = "sha256:5622ef851ae4cdd65a15cf62657348c6d490acf92417e772ad27e77b21ad301f", size = 5000740, upload-time = "2026-11-01T11:30:09.251Z" },
+    { url = "https://files.pythonhosted.org/packages/6b/39/f5d11ceeefefab2476a290a971a6764d7d7d28ca992a2710ba29e30d69de/pagefind_bin-1.6.0-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.musllinux_1_1_aarch64.whl", hash = "sha256:4210638ca4eeaa26ec337d1903e4de0eae71d842feb1b1fa01055b1787504569", size = 4741287, upload-time = "2026-11-01T11:30:11.16Z" },
+    { url = "https://files.pythonhosted.org/packages/f8/66/fa07ac15c2896ca46a3785e00010d759714e34a05157e2fa3c4dd9667f97/pagefind_bin-1.6.0-py3-none-win_amd64.whl", hash = "sha256:1adb6bf9b9ddce2a28983c8abb85211efdc7ac2d7945a3b55a95561f49f1f185", size = 4790385, upload-time = "2026-11-01T11:30:13.397Z" },
+    { url = "https://files.pythonhosted.org/packages/21/87/2ab55299f2400851fc3b9418f9cd5ca5128b564699b329ba126cf6817d4a/pagefind_bin-1.6.0-py3-none-win_arm64.whl", hash = "sha256:d2928909f37645ba44ff344bbef8b0083e45166a4d8d813101385d5b3f66d698", size = 4657065, upload-time = "2026-11-01T11:30:15.369Z" },
 ]
 
 [[package]]
@@ -3109,6 +3531,20 @@ wheels = [
 ]
 
 [[package]]
+name = "pyskills"
+version = "0.0.52"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "fastaudit", version = "0.2.10", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "fastaudit", version = "0.2.12", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" } },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/cc/49/4dfbd307906b2e1de4681fe1b3369eb26994b1835cbd2ecdbb3585acaf40/pyskills-0.0.52.tar.gz", hash = "sha256:edbb852c5f1470c787c48c8c1ebc728b0fc67ac39a4b8d75245eae4ab08d754d", size = 45803, upload-time = "2026-12-22T04:11:30.013Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/91/67/4271bca12aa3d0bc980e5616c1dcb688005ec7b62ad2d6d0b3cd5390b739/pyskills-0.0.52-py3-none-any.whl", hash = "sha256:c87dfe8665af5ddcd79152d628f598d0bda571fbf9a9c2d22a2c274db42afefe", size = 38166, upload-time = "2026-12-22T04:11:28.375Z" },
+]
+
+[[package]]
 name = "python-dateutil"
 version = "2.9.0.post0"
 source = { registry = "https://pypi.org/simple" }
@@ -3538,13 +3974,24 @@ wheels = [
 ]
 
 [[package]]
+name = "tomlkit"
+version = "0.15.3"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz", hash = "sha256:b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81", size = 204435, upload-time = "2026-11-24T07:21:10.422Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c3/49/6b0a22e69c844c0b18cb66c206bdd791693d0cf845badc5f84e6448f2192/tomlkit-0.15.3-py3-none-any.whl", hash = "sha256:a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1", size = 55467, upload-time = "2026-11-24T07:21:11.239Z" },
+]
+
+[[package]]
 name = "toolslm"
 version = "0.3.48"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "codesigs" },
-    { name = "fastcore" },
-    { name = "ghapi" },
+    { name = "fastcore", version = "2.2.31", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "fastcore", version = "2.3.32", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "ghapi", version = "2.1.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "ghapi", version = "2.1.11", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "httpx" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/09/2c/ba2cbafdbe70ba65ea0dd7e9c6a1efa32d00ed4a8723e039776d405b4a21/toolslm-0.3.48.tar.gz", hash = "sha256:9bef3d3b570b45c5859688632df08613e68638c2c5b237735d4efcccf714cef3", size = 18829, upload-time = "2026-08-12T01:28:54.848Z" }

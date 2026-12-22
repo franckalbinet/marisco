@@ -22,7 +22,7 @@ Documentation = "https://franckalbinet.github.io/marisco"
 [project.entry-points.fastship]
 marisco = "marisco._modidx:d"
 [project.optional-dependencies]
-dev = ['nbdev', 'ipykernel', 'twine', 'toolslm', 'matplotlib']
+dev = ['fastship', 'ipykernel', 'twine', 'toolslm', 'matplotlib']
 
 [project.scripts]
 marisco-ingest = "marisco.cli.ingest:main"

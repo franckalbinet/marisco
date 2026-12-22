@@ -48,3 +48,63 @@ open-graph = true
 twitter-card = true
 toc = true
 toc-depth = 6
+logo = "assets/logo-mark.png"
+css = "site.css"
+nav-links = [
+  { text = "Onboarding", href = "onboarding/index.html" },
+  { text = "How-to", href = "how-to/contributing-data.html" },
+  { text = "Handlers", href = "handlers/geotraces.html" },
+  { text = "Reference", href = "reference/reporting-template.html" },
+  { text = "API", href = "api/callbacks.html" },
+  { text = "Help", children = [
+    { text = "Report an issue", href = "https://github.com/franckalbinet/marisco/issues" },
+    { text = "MARIS", href = "https://maris.iaea.org" },
+  ] },
+]
+tools = [
+  { icon = "github", href = "https://github.com/franckalbinet/marisco", label = "GitHub" },
+]
+sidebar-links = [
+  "index.ipynb",
+  { text = "Onboarding", children = [
+    "onboarding/index.ipynb",
+    "onboarding/setup.ipynb",
+    "onboarding/find-your-way.ipynb",
+    "onboarding/toy-handler.ipynb",
+    "onboarding/supervise.ipynb",
+    "onboarding/first-handler.ipynb",
+    "onboarding/cheatsheet.ipynb",
+  ] },
+  { text = "How-to", children = [
+    "how-to/contributing-data.ipynb",
+    "how-to/writing-a-handler.ipynb",
+    "how-to/reconcile-nomenclature.ipynb",
+    "how-to/explore-nc.ipynb",
+  ] },
+  { text = "Data Reference", children = [
+    "reference/reporting-template.ipynb",
+    "reference/field-definition.ipynb",
+    "reference/maris-db-schema.ipynb",
+  ] },
+  { text = "Handlers", children = [
+    "handlers/geotraces.ipynb",
+    "handlers/helcom.ipynb",
+    "handlers/maris_legacy.ipynb",
+    "handlers/jois.ipynb",
+    "handlers/fram_strait.ipynb",
+    "handlers/ospar.ipynb",
+    "handlers/tepco.ipynb",
+  ] },
+  { text = "API", children = [
+    "api/callbacks.ipynb",
+    "api/configs.ipynb",
+    "api/metadata.ipynb",
+    "api/invenio.ipynb",
+    "api/poll.ipynb",
+    "api/encoders.ipynb",
+    "api/match.ipynb",
+    "api/geo.ipynb",
+    "api/nc2csv.ipynb",
+    "reference/callback-inventory.ipynb",
+  ] },
+]

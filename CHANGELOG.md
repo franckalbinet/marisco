@@ -2,6 +2,15 @@
 
 <!-- do not remove -->
 
+## 1.12.1
+
+### New Features
+
+- Add a how-to on releasing marisco with fastship ([#95](https://github.com/franckalbinet/marisco/pull/95)), thanks to [@franckalbinet](https://github.com/franckalbinet)
+- Move marisco to fastship: export, tests, docs site, CI and Pages ([#94](https://github.com/franckalbinet/marisco/pull/94)), thanks to [@franckalbinet](https://github.com/franckalbinet)
+- Fram Strait: move FS2024 to Zenodo record 23111574 (adds U-236 and U-238) ([#91](https://github.com/franckalbinet/marisco/pull/91)), thanks to [@franckalbinet](https://github.com/franckalbinet)
+
+
 ## 1.12.0
 
 ### Breaking Changes

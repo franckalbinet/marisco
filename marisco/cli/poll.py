@@ -3,7 +3,7 @@
 # %% auto #0
 __all__ = ['main']
 
-# %% ../../nbs/cli/poll.ipynb #e66795a7
+# %% #e66795a7
 from fastcore.script import *
 from fastcore.style import S
 from rich.console import Console
@@ -11,7 +11,7 @@ from rich.table import Table
 from ..configs import ZENODO_COMMUNITY
 from ..poll import handler_records, check_records, new_datasets
 
-# %% ../../nbs/cli/poll.ipynb #87dd1d15
+# %% #87dd1d15
 def _report(df, none_msg, some_msg):
     "Print `none_msg` if `df` is empty, else `some_msg` and `df`"
     if df.empty: return print(S.green(none_msg))
@@ -20,7 +20,7 @@ def _report(df, none_msg, some_msg):
     for row in df.astype(str).itertuples(index=False): tbl.add_row(*row)
     Console().print(tbl)
 
-# %% ../../nbs/cli/poll.ipynb #4a48ddf0
+# %% #4a48ddf0
 @call_parse
 def main(
     community: str=ZENODO_COMMUNITY, # Zenodo community to look for new datasets in

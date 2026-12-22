@@ -1,0 +1,11 @@
+/* fastship site styles */
+
+/* assets/logo-mark.png is logo.png cropped to its visible mark, so the header stays slim */
+.site-header .site-logo { height: 2.5rem; }
+
+/* Site title in capitals, as in the earlier Quarto site */
+.site-header > :first-child span { text-transform: uppercase; }
+
+/* Tighter sidebar and "On this page" panel: less padding around items than fastship's 0.35rem */
+:is(.site-nav, .page-side) { line-height: 1.35; }
+.site-nav a, .site-nav nav summary, .page-side a { padding-block: 0.25rem; }

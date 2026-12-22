@@ -3,7 +3,7 @@
 # %% auto #0
 __all__ = ['import_handler', 'handlers', 'main']
 
-# %% ../../nbs/cli/ingest.ipynb #3f92bc7b
+# %% #3f92bc7b
 from fastcore.script import *
 from typing import Optional, Literal
 from fastcore.style import S
@@ -13,7 +13,7 @@ from importlib import import_module
 from pkgutil import iter_modules
 import marisco.handlers
 
-# %% ../../nbs/cli/ingest.ipynb #8164c759
+# %% #8164c759
 def import_handler(handler_name:str,  # Name of the handler module
                    fn_name:str='encode'  # Name of the function to import
                   )->callable:  # The requested function
@@ -24,12 +24,12 @@ def import_handler(handler_name:str,  # Name of the handler module
     except (ImportError, AttributeError): 
         print(f"Failed to import function: {fn_name}")
 
-# %% ../../nbs/cli/ingest.ipynb #255a09b2
+# %% #255a09b2
 def handlers() -> dict:
     "Dict of available handlers and their status"
     return {m.name:getattr(import_module(f'marisco.handlers.{m.name}'), 'status', 'Active') for m in iter_modules(marisco.handlers.__path__)}
 
-# %% ../../nbs/cli/ingest.ipynb #d618aa0d
+# %% #d618aa0d
 @call_parse
 def main(
     ds: str,  # Name of the dataset to encode as NetCDF4 (e.g. helcom, geotraces, maris_legacy)

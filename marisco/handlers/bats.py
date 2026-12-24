@@ -7,12 +7,12 @@ Docs: https://franckalbinet.github.io/marisco/handlers/bats.md"""
 # %% auto #0
 __all__ = ['RECORDS', 'status', 'C14_COLS', 'COL_RENAMES', 'TIME_FMT', 'MEAS_COLS', 'U238_PPB_TO_AT_KG', 'NUCLIDE_LUT',
            'UNIT_LUT', 'LAB_ID', 'load_data', 'DropC14CB', 'RenameColsCB', 'ParseTimeCB', 'MeltBATSCB', 'ConvertU238CB',
-           'AddLabCB']
+           'AddLabCB', 'AddDetectionLimitCB']
 
 # %% #53c0b09b
 from fastcore.all import *
 import pandas as pd, io
-from ..callbacks import PerGroupCB, Transformer, RemapCB
+from ..callbacks import PerGroupCB, Transformer, RemapCB, SanitizeLonLatCB, EncodeTimeCB, AddSampleIDCB
 from ..invenio import fetch_file
 
 # %% #db30dc8d
@@ -114,3 +114,8 @@ class AddLabCB(PerGroupCB):
         lab_id: int # MARIS laboratory id
     ): store_attr()
     def each_grp(self, grp, df, tfm): tfm.dfs[grp] = df.assign(LAB=self.lab_id)
+
+# %% #56268b95
+class AddDetectionLimitCB(PerGroupCB):
+    "Set DL to the MARIS 'Detected value' category (1) for every row, since the record has no detection flag and every value is measured."
+    def each_grp(self, grp, df, tfm): tfm.dfs[grp] = df.assign(DL=1)

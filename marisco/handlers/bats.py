@@ -21,7 +21,7 @@ from ..invenio import fetch_file
 # %% #db30dc8d
 RECORDS = {'BATS2019': {'zenodo': 22751852, 'file': 'BATS2019_i129_u236_c14.csv'}}
 
-status = 'Under development'
+status = 'Under review'
 
 # %% #dc9f48ab
 def load_data() -> dict: # Raw data, keyed by MARIS sample type

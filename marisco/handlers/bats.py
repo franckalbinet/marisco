@@ -6,9 +6,10 @@ Docs: https://franckalbinet.github.io/marisco/handlers/bats.md"""
 
 # %% auto #0
 __all__ = ['RECORDS', 'status', 'C14_COLS', 'RATIO_COL', 'RATIO_PARTS', 'COL_RENAMES', 'TIME_FMT', 'MEAS_COLS',
-           'U238_PPB_TO_AT_KG', 'NUCLIDE_LUT', 'UNIT_LUT', 'LAB_ID', 'BATS_KEYWORDS', 'load_data', 'DropC14CB',
-           'DropDerivableRatioCB', 'RenameColsCB', 'ParseTimeCB', 'MeltBATSCB', 'ConvertU238CB', 'AddLabCB',
-           'AddDetectionLimitCB', 'get_cbs', 'get_attrs', 'encode']
+           'U238_PPB_TO_AT_KG', 'U236_MASS', 'U238_MASS', 'ATOM_TO_MASS_RATIO', 'NUCLIDE_LUT', 'UNIT_LUT', 'LAB_ID',
+           'BATS_KEYWORDS', 'load_data', 'DropC14CB', 'DropDerivableRatioCB', 'RenameColsCB', 'ParseTimeCB',
+           'MeltBATSCB', 'ConvertU238CB', 'ToMassRatioCB', 'AddLabCB', 'AddDetectionLimitCB', 'get_cbs', 'get_attrs',
+           'encode']
 
 # %% #53c0b09b
 from fastcore.all import *
@@ -122,6 +123,20 @@ class ConvertU238CB(PerGroupCB):
         df.loc[m, 'UNC'] *= U238_PPB_TO_AT_KG
         df.loc[m, 'UNIT'] = 'at_kg'
 
+# %% #2151b23b
+# Atomic masses (u) of U-236 and U-238, and the factor that turns a U-236/U-238 atom ratio into a mass ratio
+U236_MASS = 236.045568
+U238_MASS = 238.050788
+ATOM_TO_MASS_RATIO = U236_MASS / U238_MASS  # 0.991576
+
+# %% #d9552155
+class ToMassRatioCB(PerGroupCB):
+    "Convert U-236/U-238 VALUE and UNC from an atom ratio to a mass ratio, by multiplying by the U-236/U-238 atomic mass ratio."
+    def each_grp(self, grp, df, tfm):
+        m = df['NUCLIDE'] == 'U236_U238'
+        df.loc[m, 'VALUE'] *= ATOM_TO_MASS_RATIO
+        df.loc[m, 'UNC'] *= ATOM_TO_MASS_RATIO
+
 # %% #2fa3611d
 NUCLIDE_LUT = {'I129': 28, 'U236': 108, 'U238': 64, 'U236_U238': 131}
 UNIT_LUT = {'at_kg': 9, 'ratio': 6}
@@ -150,6 +165,7 @@ def get_cbs() -> list:
         ParseTimeCB(TIME_FMT),
         MeltBATSCB(MEAS_COLS),
         ConvertU238CB(),
+        ToMassRatioCB(),
         RemapCB(lut=NUCLIDE_LUT, col_remap='NUCLIDE', col_src='NUCLIDE'),
         RemapCB(lut=UNIT_LUT, col_remap='UNIT', col_src='UNIT'),
         AddLabCB(LAB_ID),

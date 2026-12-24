@@ -127,7 +127,7 @@ class ConvertU238CB(PerGroupCB):
 # Atomic masses (u) of U-236 and U-238, and the factor that turns a U-236/U-238 atom ratio into a mass ratio
 U236_MASS = 236.045568
 U238_MASS = 238.050788
-ATOM_TO_MASS_RATIO = U236_MASS / U238_MASS  # 0.991576
+ATOM_TO_MASS_RATIO = U236_MASS / U238_MASS  # 0.991577
 
 # %% #d9552155
 class ToMassRatioCB(PerGroupCB):

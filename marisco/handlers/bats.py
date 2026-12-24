@@ -6,13 +6,15 @@ Docs: https://franckalbinet.github.io/marisco/handlers/bats.md"""
 
 # %% auto #0
 __all__ = ['RECORDS', 'status', 'C14_COLS', 'COL_RENAMES', 'TIME_FMT', 'MEAS_COLS', 'U238_PPB_TO_AT_KG', 'NUCLIDE_LUT',
-           'UNIT_LUT', 'LAB_ID', 'load_data', 'DropC14CB', 'RenameColsCB', 'ParseTimeCB', 'MeltBATSCB', 'ConvertU238CB',
-           'AddLabCB', 'AddDetectionLimitCB']
+           'UNIT_LUT', 'LAB_ID', 'BATS_KEYWORDS', 'load_data', 'DropC14CB', 'RenameColsCB', 'ParseTimeCB', 'MeltBATSCB',
+           'ConvertU238CB', 'AddLabCB', 'AddDetectionLimitCB', 'get_cbs', 'get_attrs', 'encode']
 
 # %% #53c0b09b
 from fastcore.all import *
 import pandas as pd, io
 from ..callbacks import PerGroupCB, Transformer, RemapCB, SanitizeLonLatCB, EncodeTimeCB, AddSampleIDCB
+from ..metadata import GlobAttrsFeeder, BboxCB, DepthRangeCB, TimeRangeCB, KeyValuePairCB
+from ..encoders import NetCDFEncoder
 from ..invenio import fetch_file
 
 # %% #db30dc8d
@@ -119,3 +121,44 @@ class AddLabCB(PerGroupCB):
 class AddDetectionLimitCB(PerGroupCB):
     "Set DL to the MARIS 'Detected value' category (1) for every row, since the record has no detection flag and every value is measured."
     def each_grp(self, grp, df, tfm): tfm.dfs[grp] = df.assign(DL=1)
+
+# %% #2c890bca
+def get_cbs() -> list:
+    "Callbacks, in pipeline order, that turn the raw BATS/BVAL 2019 data into MARIS-standard DataFrames"
+    return [  # chkstyle: ignore-node
+        DropC14CB(C14_COLS),
+        RenameColsCB(COL_RENAMES),
+        ParseTimeCB(TIME_FMT),
+        MeltBATSCB(MEAS_COLS),
+        ConvertU238CB(),
+        RemapCB(lut=NUCLIDE_LUT, col_remap='NUCLIDE', col_src='NUCLIDE'),
+        RemapCB(lut=UNIT_LUT, col_remap='UNIT', col_src='UNIT'),
+        AddLabCB(LAB_ID),
+        AddDetectionLimitCB(),
+        SanitizeLonLatCB(),
+        EncodeTimeCB(),
+        AddSampleIDCB(col_provider='SMP_ID_PROVIDER')]
+
+# %% #76083669
+BATS_KEYWORDS = ['Sargasso Sea', 'Bermuda', 'BATS', 'I-129', 'U-236', 'U-238', 'radionuclides', 'seawater', 'North Atlantic']
+
+def get_attrs(tfm):
+    "Global attributes for the BATS/BVAL 2019 handler"
+    return GlobAttrsFeeder(tfm.dfs, cbs=[  # chkstyle: ignore-node
+        BboxCB(),
+        DepthRangeCB(),
+        TimeRangeCB(),
+        KeyValuePairCB('keywords', ', '.join(BATS_KEYWORDS)),
+        KeyValuePairCB('publisher_postprocess_logs', ', '.join(tfm.logs)),
+    ])()
+
+# %% #ee44fcf6
+def encode(
+    dest=None, # Output NetCDF file path
+    src=None, # Unused; BATS downloads its data from `RECORDS`
+    **kwargs # Unused
+):
+    "BATS/BVAL 2019 Sargasso Sea I-129, U-236 and U-238 seawater data"
+    tfm = Transformer(load_data(), cbs=get_cbs())
+    tfm()
+    NetCDFEncoder(tfm.dfs, dest_fname=dest, global_attrs=get_attrs(tfm)).encode()

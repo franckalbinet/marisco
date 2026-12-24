@@ -78,12 +78,12 @@ class RenameColsCB(PerGroupCB):
     def each_grp(self, grp, df, tfm): tfm.dfs[grp] = df.rename(columns=self.renames)
 
 # %% #c1334893
-# Format of the joined `Date` and `Time` columns: day/month/year, then hours and minutes in UTC
+# Format of the joined `Date` and `Time` columns: day/month/year, then hours and minutes (assumed UTC)
 TIME_FMT = '%d/%m/%Y %H:%M'
 
 # %% #7fb61ae0
 class ParseTimeCB(PerGroupCB):
-    "Combine the day/month/year `Date` and the UTC `Time` of each sample into one UTC `TIME`, and drop `Date` and `Time`."
+    "Combine the day/month/year `Date` and the `Time` of each sample into one `TIME`, assuming UTC since the source states no time zone, and drop `Date` and `Time`."
     def __init__(self,
         fmt: str # Format of the date and time joined by a space
     ): store_attr()
@@ -125,11 +125,11 @@ class ConvertU238CB(PerGroupCB):
 # %% #2fa3611d
 NUCLIDE_LUT = {'I129': 28, 'U236': 108, 'U238': 64, 'U236_U238': 131}
 UNIT_LUT = {'at_kg': 9, 'ratio': 6}
-LAB_ID = 345
+LAB_ID = 0
 
 # %% #a12908d8
 class AddLabCB(PerGroupCB):
-    "Set LAB to the MARIS id of ETH Zurich (LIP), which made every measurement in this record."
+    "Set LAB to `lab_id` on every row: 0 (Not available), since the record doesn't name the laboratory."
     def __init__(self,
         lab_id: int # MARIS laboratory id
     ): store_attr()

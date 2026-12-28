@@ -28,10 +28,12 @@ The harmonised data reaches users through three channels: the [explore portal](h
 
 | Handler | Description | Status |
 |--- |--- |--- |
+| [BATS](https://franckalbinet.github.io/marisco/handlers/bats.html) | BATS/BVAL 2019 Sargasso Sea I-129, U-236 and U-238 seawater data | Under review |
 | [FRAM STRAIT](https://franckalbinet.github.io/marisco/handlers/fram_strait.html) | Fram Strait 2020-2025 I-129, U-236, U-238 seawater radionuclide data | Active |
 | [GEOTRACES](https://franckalbinet.github.io/marisco/handlers/geotraces.html) | BODC GEOTRACES oceanographic radionuclide data | Active |
 | [HELCOM](https://franckalbinet.github.io/marisco/handlers/helcom.html) | Baltic Sea marine environment monitoring data | Active |
 | [JOIS](https://franckalbinet.github.io/marisco/handlers/jois.html) | BGOS-JOIS Beaufort Sea seawater radionuclide data | Active |
+| [MARIS LEGACY](https://franckalbinet.github.io/marisco/handlers/maris_legacy.html) | MARIS legacy database dump | Active |
 | [OSPAR](https://franckalbinet.github.io/marisco/handlers/ospar.html) | OSPAR radioactive substances monitoring data (seawater and biota) | Under review |
 | [TEPCO](https://franckalbinet.github.io/marisco/handlers/tepco.html) | TEPCO data | Under refactoring |
 

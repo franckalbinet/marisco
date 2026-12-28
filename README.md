@@ -44,11 +44,11 @@ pip install marisco
 Two environment variables may be required depending on the dataset:
 
 - **`ZOTERO_API_KEY`**: used to fetch bibliographic metadata from the [MARIS Zotero library](https://www.zotero.org/groups/2432820/maris/library). Contact [MARIS Administrators](https://maris.iaea.org/home) to obtain your key:
-  
+
   ```console
   export ZOTERO_API_KEY=your_api_key_here
   ```
-  
+
   VS Code reads environment variables only when it starts. To set the key without restarting VS Code, put `ZOTERO_API_KEY=your_api_key_here` in a `.env` file at the root of your VS Code workspace, then restart the notebook kernel.
 
 - **INIS**: bibliographic metadata is being progressively migrated from Zotero to the [IAEA INIS database](https://www.iaea.org/resources/databases/inis). In the near term both systems coexist; INIS will supersede Zotero as the migration completes.

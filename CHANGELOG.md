@@ -2,6 +2,21 @@
 
 <!-- do not remove -->
 
+## 1.13.0
+
+### New Features
+
+- New handler: BATS/BVAL 2019 (I-129, U-236 and U-238 seawater) ([#100](https://github.com/franckalbinet/marisco/issues/100), [#101](https://github.com/franckalbinet/marisco/pull/101)), thanks to [@M-Makoto-M](https://github.com/M-Makoto-M)
+- Replace nbdev with fastship across the docs ([#99](https://github.com/franckalbinet/marisco/pull/99)), thanks to [@franckalbinet](https://github.com/franckalbinet)
+- Move the version to pyproject.toml ([#98](https://github.com/franckalbinet/marisco/pull/98)), thanks to [@franckalbinet](https://github.com/franckalbinet)
+- Track .gitattributes for fastship's notebook merge and diff drivers ([#97](https://github.com/franckalbinet/marisco/pull/97)), thanks to [@franckalbinet](https://github.com/franckalbinet)
+
+### Bug Fixes
+
+- Restore the export directives in the marisco-export notebook ([#103](https://github.com/franckalbinet/marisco/pull/103)), thanks to [@franckalbinet](https://github.com/franckalbinet)
+- Leave Excel lock files out of the package ([#96](https://github.com/franckalbinet/marisco/pull/96)), thanks to [@franckalbinet](https://github.com/franckalbinet)
+
+
 ## 1.12.1
 
 ### New Features

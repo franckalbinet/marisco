@@ -21,7 +21,7 @@ from ..invenio import fetch_file
 # %% #b6258288
 RECORDS = {'Iceland2024': {'zenodo': 23667847, 'file': 'MFRI-B12-2024_radionuclides_v2.xlsx'}}
 
-status = 'Under development'
+status = 'Under review'
 
 # %% #ebbfe945
 # Sheet of the Excel file that holds the data

@@ -6,7 +6,7 @@ Docs: https://franckalbinet.github.io/marisco/handlers/iceland.md"""
 
 # %% auto #0
 __all__ = ['RECORDS', 'status', 'SHEET', 'RATIO_COL', 'RATIO_PARTS', 'COL_RENAMES', 'load_data', 'DropDerivableRatioCB',
-           'RenameColsCB']
+           'RenameColsCB', 'ParseDateCB']
 
 # %% #41d9b96e
 from fastcore.all import *
@@ -65,3 +65,9 @@ class RenameColsCB(PerGroupCB):
         renames: dict # Provider column names mapped to MARIS names
     ): store_attr()
     def each_grp(self, grp, df, tfm): tfm.dfs[grp] = df.rename(columns=self.renames)
+
+# %% #09616c61
+class ParseDateCB(PerGroupCB):
+    "Set TIME to midnight UTC on the sampling `Date`, and drop `Date`; 00:00 is a placeholder, since the source gives dates without a time of day or time zone."
+    def each_grp(self, grp, df, tfm):
+        tfm.dfs[grp] = df.assign(TIME=pd.to_datetime(df['Date'], utc=True)).drop(columns='Date')

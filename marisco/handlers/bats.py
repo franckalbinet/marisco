@@ -1,4 +1,4 @@
-"""Convert the BATS/BVAL 2019 I-129, U-236 and U-238 seawater record on Zenodo to MARIS NetCDF4
+"""Convert the BATS/BVAL 2019 I-129, U-236 and U-238 seawater record on [Zenodo](https://zenodo.org/records/22751852) to MARIS NetCDF4
 
 Docs: https://franckalbinet.github.io/marisco/handlers/bats.md"""
 

@@ -6,13 +6,16 @@ Docs: https://franckalbinet.github.io/marisco/handlers/iceland.md"""
 
 # %% auto #0
 __all__ = ['RECORDS', 'status', 'SHEET', 'RATIO_COL', 'RATIO_PARTS', 'COL_RENAMES', 'MEAS_COLS', 'U238_PPB_TO_AT_KG',
-           'NUCLIDE_LUT', 'UNIT_LUT', 'LAB_ID', 'DL_ID', 'load_data', 'DropDerivableRatioCB', 'RenameColsCB',
-           'ParseDateCB', 'MeltIcelandCB', 'ConvertU238CB', 'AddLabCB', 'AddDetectionLimitCB']
+           'NUCLIDE_LUT', 'UNIT_LUT', 'LAB_ID', 'DL_ID', 'ICELAND_KEYWORDS', 'TITLE', 'load_data',
+           'DropDerivableRatioCB', 'RenameColsCB', 'ParseDateCB', 'MeltIcelandCB', 'ConvertU238CB', 'AddLabCB',
+           'AddDetectionLimitCB', 'get_cbs', 'get_attrs', 'encode']
 
 # %% #41d9b96e
 from fastcore.all import *
 import pandas as pd, io
 from ..callbacks import PerGroupCB, Transformer, RemapCB, SanitizeLonLatCB, EncodeTimeCB, AddSampleIDCB
+from ..metadata import GlobAttrsFeeder, BboxCB, DepthRangeCB, TimeRangeCB, KeyValuePairCB
+from ..encoders import NetCDFEncoder
 from ..invenio import fetch_file
 
 # %% #b6258288
@@ -132,3 +135,50 @@ class AddDetectionLimitCB(PerGroupCB):
         dl_id: int # MARIS detection category id
     ): store_attr()
     def each_grp(self, grp, df, tfm): tfm.dfs[grp] = df.assign(DL=self.dl_id)
+
+# %% #bd7137b0
+def get_cbs() -> list:
+    "Callbacks, in pipeline order, that turn the raw Iceland 2024 data into MARIS-standard DataFrames"
+    return [  # chkstyle: ignore-node
+        DropDerivableRatioCB(RATIO_COL, RATIO_PARTS),
+        RenameColsCB(COL_RENAMES),
+        ParseDateCB(),
+        MeltIcelandCB(MEAS_COLS, RATIO_COL),
+        ConvertU238CB(),
+        RemapCB(lut=NUCLIDE_LUT, col_remap='NUCLIDE', col_src='NUCLIDE'),
+        RemapCB(lut=UNIT_LUT, col_remap='UNIT', col_src='UNIT'),
+        AddLabCB(LAB_ID),
+        AddDetectionLimitCB(DL_ID),
+        SanitizeLonLatCB(),
+        EncodeTimeCB(),
+        AddSampleIDCB(col_provider='SMP_ID_PROVIDER')]
+
+# %% #9b8c3155
+ICELAND_KEYWORDS = ['Iceland', 'Denmark Strait', 'MFRI', 'B12-2024', 'I-129', 'U-236', 'U-238', 'radionuclides', 'seawater', 'North Atlantic']
+# Title of the Zenodo record
+TITLE = 'I-129 and U-236 data from cruise "Iceland 2024" (MFRI: B12-2024)'
+
+def get_attrs(tfm):
+    "Global attributes for the Iceland 2024 handler"
+    rec_id = RECORDS['Iceland2024']['zenodo']
+    return GlobAttrsFeeder(tfm.dfs, cbs=[  # chkstyle: ignore-node
+        BboxCB(),
+        DepthRangeCB(),
+        TimeRangeCB(),
+        KeyValuePairCB('title', TITLE),
+        KeyValuePairCB('metadata_link', f'https://zenodo.org/records/{rec_id}'),
+        KeyValuePairCB('references', f'https://doi.org/10.5281/zenodo.{rec_id}'),
+        KeyValuePairCB('keywords', ', '.join(ICELAND_KEYWORDS)),
+        KeyValuePairCB('publisher_postprocess_logs', ', '.join(tfm.logs)),
+    ])()
+
+# %% #c0314e16
+def encode(
+    dest=None, # Output NetCDF file path
+    src=None, # Unused; Iceland downloads its data from `RECORDS`
+    **kwargs # Unused
+):
+    "Iceland 2024 (MFRI B12-2024) I-129, U-236 and U-238 seawater data"
+    tfm = Transformer(load_data(), cbs=get_cbs())
+    tfm()
+    NetCDFEncoder(tfm.dfs, dest_fname=dest, global_attrs=get_attrs(tfm)).encode()

@@ -7,7 +7,7 @@ Docs: https://franckalbinet.github.io/marisco/handlers/bats.md"""
 # %% auto #0
 __all__ = ['RECORDS', 'status', 'C14_COLS', 'RATIO_COL', 'RATIO_PARTS', 'COL_RENAMES', 'TIME_FMT', 'MEAS_COLS',
            'U238_PPB_TO_AT_KG', 'U236_MASS', 'U238_MASS', 'ATOM_TO_MASS_RATIO', 'NUCLIDE_LUT', 'UNIT_LUT', 'LAB_ID',
-           'BATS_KEYWORDS', 'load_data', 'DropC14CB', 'DropDerivableRatioCB', 'RenameColsCB', 'ParseTimeCB',
+           'BATS_KEYWORDS', 'load_data', 'DropC14CB', 'DropDerivableRatioCB', 'RenameColsCB', 'ParseDateTimeCB',
            'MeltBATSCB', 'ConvertU238CB', 'ToMassRatioCB', 'AddLabCB', 'AddDetectionLimitCB', 'get_cbs', 'get_attrs',
            'encode']
 
@@ -83,7 +83,7 @@ class RenameColsCB(PerGroupCB):
 TIME_FMT = '%d/%m/%Y %H:%M'
 
 # %% #7fb61ae0
-class ParseTimeCB(PerGroupCB):
+class ParseDateTimeCB(PerGroupCB):
     "Combine the day/month/year `Date` and the `Time` of each sample into one `TIME`, assuming UTC since the source states no time zone, and drop `Date` and `Time`."
     def __init__(self,
         fmt: str # Format of the date and time joined by a space
@@ -162,7 +162,7 @@ def get_cbs() -> list:
         DropC14CB(C14_COLS),
         DropDerivableRatioCB(RATIO_COL, RATIO_PARTS),
         RenameColsCB(COL_RENAMES),
-        ParseTimeCB(TIME_FMT),
+        ParseDateTimeCB(TIME_FMT),
         MeltBATSCB(MEAS_COLS),
         ConvertU238CB(),
         ToMassRatioCB(),

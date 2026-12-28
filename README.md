@@ -28,10 +28,12 @@ The harmonised data reaches users through three channels: the [explore portal](h
 
 | Handler | Description | Status |
 |--- |--- |--- |
+| [BATS](https://franckalbinet.github.io/marisco/handlers/bats.html) | BATS/BVAL 2019 Sargasso Sea I-129, U-236 and U-238 seawater data | Under review |
 | [FRAM STRAIT](https://franckalbinet.github.io/marisco/handlers/fram_strait.html) | Fram Strait 2020-2025 I-129, U-236, U-238 seawater radionuclide data | Active |
 | [GEOTRACES](https://franckalbinet.github.io/marisco/handlers/geotraces.html) | BODC GEOTRACES oceanographic radionuclide data | Active |
 | [HELCOM](https://franckalbinet.github.io/marisco/handlers/helcom.html) | Baltic Sea marine environment monitoring data | Active |
 | [JOIS](https://franckalbinet.github.io/marisco/handlers/jois.html) | BGOS-JOIS Beaufort Sea seawater radionuclide data | Active |
+| [MARIS LEGACY](https://franckalbinet.github.io/marisco/handlers/maris_legacy.html) | MARIS legacy database dump | Active |
 | [OSPAR](https://franckalbinet.github.io/marisco/handlers/ospar.html) | OSPAR radioactive substances monitoring data (seawater and biota) | Under review |
 | [TEPCO](https://franckalbinet.github.io/marisco/handlers/tepco.html) | TEPCO data | Under refactoring |
 
@@ -44,11 +46,11 @@ pip install marisco
 Two environment variables may be required depending on the dataset:
 
 - **`ZOTERO_API_KEY`**: used to fetch bibliographic metadata from the [MARIS Zotero library](https://www.zotero.org/groups/2432820/maris/library). Contact [MARIS Administrators](https://maris.iaea.org/home) to obtain your key:
-  
+
   ```console
   export ZOTERO_API_KEY=your_api_key_here
   ```
-  
+
   VS Code reads environment variables only when it starts. To set the key without restarting VS Code, put `ZOTERO_API_KEY=your_api_key_here` in a `.env` file at the root of your VS Code workspace, then restart the notebook kernel.
 
 - **INIS**: bibliographic metadata is being progressively migrated from Zotero to the [IAEA INIS database](https://www.iaea.org/resources/databases/inis). In the near term both systems coexist; INIS will supersede Zotero as the migration completes.

@@ -12,7 +12,7 @@ authors = [{name = "Franck Albinet, Niall Murphy", email = "franckalbinet@gmail.
 keywords = ['fastship', 'jupyter', 'notebook', 'python', 'netcdf', 'marine', 'radioactivity', 'data']
 classifiers = ["Natural Language :: English", "Intended Audience :: Developers", "Development Status :: 4 - Beta", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3 :: Only"]
 dependencies = ['pandas', 'openpyxl', 'fastcore>=2.1.16', 'rich', 'tqdm', 'netcdf4', 'tomli', 'tomli-w', 'shapely', 'pyzotero', 'jellyfish', 'requests', 'pyarrow', 'gevent>=22.10.2', 'gsw']
-version = "1.12.2"
+version = "1.13.1"
 
 [project.urls]
 Repository = "https://github.com/franckalbinet/marisco"
@@ -90,6 +90,7 @@ sidebar-links = [
     "handlers/maris_legacy.ipynb",
     "handlers/jois.ipynb",
     "handlers/fram_strait.ipynb",
+    "handlers/bats.ipynb",
     "handlers/ospar.ipynb",
     "handlers/tepco.ipynb",
   ] },

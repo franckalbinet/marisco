@@ -3,13 +3,13 @@
 # %% auto #0
 __all__ = ['main']
 
-# %% ../../nbs/cli/export.ipynb #5ac66ee5
+# %% #5ac66ee5
 from fastcore.script import *
 from fastcore.style import S
 from pathlib import Path
 from ..nc2csv import to_csv
 
-# %% ../../nbs/cli/export.ipynb #fb4d2c30
+# %% #fb4d2c30
 @call_parse
 def main(
     src: str,  # Path to the MARIS NetCDF4 file to convert

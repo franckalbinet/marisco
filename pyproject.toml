@@ -91,7 +91,7 @@ sidebar-links = [
     "handlers/jois.ipynb",
     "handlers/fram_strait.ipynb",
     "handlers/bats.ipynb",
-    "handlers/iceland.ipynb",
+    "handlers/mfri.ipynb",
     "handlers/ospar.ipynb",
     "handlers/tepco.ipynb",
   ] },

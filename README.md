@@ -34,6 +34,7 @@ The harmonised data reaches users through three channels: the [explore portal](h
 | [HELCOM](https://franckalbinet.github.io/marisco/handlers/helcom.html) | Baltic Sea marine environment monitoring data | Active |
 | [JOIS](https://franckalbinet.github.io/marisco/handlers/jois.html) | BGOS-JOIS Beaufort Sea seawater radionuclide data | Active |
 | [MARIS LEGACY](https://franckalbinet.github.io/marisco/handlers/maris_legacy.html) | MARIS legacy database dump | Active |
+| [MFRI](https://franckalbinet.github.io/marisco/handlers/mfri.html) | MFRI Iceland surveys I-129, U-236 and U-238 seawater data | Under review |
 | [OSPAR](https://franckalbinet.github.io/marisco/handlers/ospar.html) | OSPAR radioactive substances monitoring data (seawater and biota) | Under review |
 | [TEPCO](https://franckalbinet.github.io/marisco/handlers/tepco.html) | TEPCO data | Under refactoring |
 

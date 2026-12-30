@@ -6,6 +6,9 @@
 /* Site title in capitals, as in the earlier Quarto site */
 .site-header > :first-child span { text-transform: uppercase; }
 
-/* Tighter sidebar and "On this page" panel: less padding around items than fastship's 0.35rem */
-:is(.site-nav, .page-side) { line-height: 1.35; }
-.site-nav a, .site-nav nav summary, .page-side a { padding-block: 0.25rem; }
+/* Tighter "On this page" panel: fastship's 0.35rem padding and 1.4 line height are looser than its sidebar */
+.page-side { line-height: 1.35; }
+.page-side a { padding-block: 0.25rem; }
+
+/* No bullets in the sidebar: its section headings already group the links */
+.site-nav li:has(> a) { list-style: none; margin-inline-start: 0; }

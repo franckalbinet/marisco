@@ -6,8 +6,9 @@ Docs: https://franckalbinet.github.io/marisco/handlers/jaea_misonou.md"""
 
 # %% auto #0
 __all__ = ['src_dir', 'lut_dir', 'zotero_key', 'status', 'fnames', 'col_en', 'excluded_nuclides', 'pending_nuclides',
-           'fixes_nuclide_names', 'nuclide_lut', 'kw', 'read_lut', 'load_data', 'DropNuclidesCB', 'nuclide_names',
-           'get_cbs', 'get_attrs', 'encode']
+           'fixes_nuclide_names', 'nuclide_lut', 'excluded_biota', 'group_units', 'unit_names', 'unit_lut', 'kw',
+           'read_lut', 'load_data', 'DropNuclidesCB', 'nuclide_names', 'DropBiotaCB', 'AddUnitCB', 'get_cbs',
+           'get_attrs', 'encode']
 
 # %% #d0682153
 from fastcore.all import *
@@ -131,12 +132,49 @@ fixes_nuclide_names = {
 # %% #60f33d9d
 nuclide_lut = make_lut_from(lambda dfs: nuclide_names(), 'ja', 'name', 'NUCLIDE', fixes=fixes_nuclide_names)
 
+# %% #0d1f40e7
+excluded_biota = {
+    'Remarks': ['淡水'], # Freshwater samples
+    'Unit': ['Bq/L', 'Bq/kg(加工)']} # Tritium also reported in Bq/kg wet weight; processed products
+
+# %% #19890cb9
+class DropBiotaCB(PerGroupCB):
+    "Drop the biota rows MARIS does not take: freshwater samples, tritium duplicates in Bq/L and processed products"
+    def __init__(self,
+        excl:dict=excluded_biota # {column: values to drop}
+    ): store_attr(); self.grps = ['BIOTA']
+    def each_grp(self, grp, df, tfm):
+        drop = pd.concat([df[c].isin(v) for c, v in self.excl.items()], axis=1).any(axis=1)
+        tfm.dfs[grp] = df[~drop]
+
+# %% #ec2cd526
+group_units = {'SEAWATER': 'Bq/L', 'SEDIMENT': 'Bq/kg dry soil'}
+
+# %% #9c6de73d
+class AddUnitCB(PerGroupCB):
+    "Add the `Unit` column of the groups whose unit is in the name of their activity column"
+    def __init__(self,
+        units:dict=group_units # {group: unit}
+    ): store_attr(); self.grps = list(units)
+    def each_grp(self, grp, df, tfm): df['Unit'] = self.units[grp]
+
+# %% #2e6e2a3f
+unit_names = {
+    'Bq/L': 'Bq per m3', # Seawater, converted to Bq/m³ with the values
+    'Bq/kg dry soil': 'Bq per kgd',
+    'Bq/kg 生重量': 'Bq per kgw',
+    'Bq/kg': 'Bq per kgw'} # Fisheries Agency: basis not stated, read as wet weight
+unit_lut = {k: get_lut('UNIT')[v] for k, v in unit_names.items()}
+
 # %% #00fe523a
 def get_cbs() -> list:
     "Callbacks, in pipeline order, that turn the raw data into MARIS-standard DataFrames"
     return [
+        DropBiotaCB(),
         DropNuclidesCB(),
-        RemapCB(lut=nuclide_lut, col_remap='NUCLIDE', col_src='Analysed item')]
+        AddUnitCB(),
+        RemapCB(lut=nuclide_lut, col_remap='NUCLIDE', col_src='Analysed item'),
+        RemapCB(lut=unit_lut, col_remap='UNIT', col_src='Unit')]
 
 # %% #67aa5230
 kw = ['oceanography', 'Earth Science > Oceans > Ocean Chemistry> Radionuclides',

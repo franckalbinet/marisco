@@ -7,14 +7,16 @@ Docs: https://franckalbinet.github.io/marisco/handlers/jaea_misonou.md"""
 # %% auto #0
 __all__ = ['src_dir', 'lut_dir', 'zotero_key', 'status', 'fnames', 'col_en', 'excluded_nuclides', 'pending_nuclides',
            'fixes_nuclide_names', 'nuclide_lut', 'excluded_biota', 'group_units', 'unit_names', 'unit_lut', 'lut_dl',
-           'value_cols', 'species_names', 'species_table', 'fixes_species', 'species_lut', 'kw', 'read_lut',
-           'load_data', 'DropNuclidesCB', 'nuclide_names', 'DropBiotaCB', 'AddUnitCB', 'parse_value', 'ParseValueCB',
-           'ParseSamplingTimeCB', 'AddLonLatCB', 'parse_depth', 'AddDepthCB', 'get_cbs', 'get_attrs', 'encode']
+           'value_cols', 'species_names', 'species_table', 'fixes_species', 'species_lut', 'body_parts',
+           'body_parts_by_category', 'kw', 'read_lut', 'load_data', 'DropNuclidesCB', 'nuclide_names', 'DropBiotaCB',
+           'AddUnitCB', 'parse_value', 'ParseValueCB', 'ParseSamplingTimeCB', 'AddLonLatCB', 'parse_depth',
+           'AddDepthCB', 'RemapBodyPartCB', 'get_cbs', 'get_attrs', 'encode']
 
 # %% #d0682153
 from fastcore.all import *
 import datetime
 import re
+import unicodedata
 import numpy as np
 import pandas as pd
 
@@ -393,6 +395,25 @@ fixes_species = { # {scientific name: MARIS species}
 # %% #5cf32179
 species_lut = make_lut_from(species_table, 'ja', 'name', 'SPECIES', fixes=fixes_species)
 
+# %% #22e685ec
+body_parts = { # {measured part, NFKC-normalised: MARIS body part}
+    '筋肉': 'Muscle',
+    '皮付き筋肉': 'Muscle', # Muscle with skin
+    '軟体部': 'Soft parts',
+    '全体': 'Whole animal'}
+body_parts_by_category = { # {(product category, measured part): MARIS body part}, before `body_parts`
+    ('海藻類', '全体'): 'Whole macro alga', # Whole seaweed
+    ('魚類', '可食部'): 'Flesh without bones'} # Edible part of a fish
+
+# %% #095edc4d
+class RemapBodyPartCB(PerGroupCB):
+    "Set `BODY_PART` of biota from `Measured part`, and from `Product category` where the part depends on it"
+    def __init__(self): self.grps = ['BIOTA']
+    def each_grp(self, grp, df, tfm):
+        part = df['Measured part'].map(lambda s: unicodedata.normalize('NFKC', s))
+        by_cat = pd.Series(list(zip(df['Product category'], part)), index=df.index).map(body_parts_by_category)
+        df['BODY_PART'] = by_cat.fillna(part.map(body_parts)).map(get_lut('BODY_PART')).fillna(0).astype(int)
+
 # %% #00fe523a
 def get_cbs() -> list:
     "Callbacks, in pipeline order, that turn the raw data into MARIS-standard DataFrames"
@@ -408,7 +429,8 @@ def get_cbs() -> list:
         AddLonLatCB(),
         SanitizeLonLatCB(),
         AddDepthCB(),
-        RemapCB(lut=species_lut, col_remap='SPECIES', col_src='Japanese name', grps=['BIOTA'])]
+        RemapCB(lut=species_lut, col_remap='SPECIES', col_src='Japanese name', grps=['BIOTA']),
+        RemapBodyPartCB()]
 
 # %% #67aa5230
 kw = ['oceanography', 'Earth Science > Oceans > Ocean Chemistry> Radionuclides',

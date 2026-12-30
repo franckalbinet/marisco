@@ -10,7 +10,7 @@ __all__ = ['src_dir', 'lut_dir', 'zotero_key', 'status', 'fnames', 'col_en', 'ex
            'value_cols', 'species_names', 'species_table', 'fixes_species', 'species_lut', 'body_parts',
            'body_parts_by_category', 'kw', 'read_lut', 'load_data', 'DropNuclidesCB', 'nuclide_names', 'DropBiotaCB',
            'AddUnitCB', 'parse_value', 'ParseValueCB', 'ParseSamplingTimeCB', 'AddLonLatCB', 'parse_depth',
-           'AddDepthCB', 'RemapBodyPartCB', 'get_cbs', 'get_attrs', 'encode']
+           'AddDepthCB', 'RemapBodyPartCB', 'AddStationCB', 'get_cbs', 'get_attrs', 'encode']
 
 # %% #d0682153
 from fastcore.all import *
@@ -20,7 +20,7 @@ import unicodedata
 import numpy as np
 import pandas as pd
 
-from ..callbacks import Transformer, PerGroupCB, RemapCB, EncodeTimeCB, SanitizeLonLatCB
+from ..callbacks import Transformer, PerGroupCB, RemapCB, EncodeTimeCB, SanitizeLonLatCB, AddSampleIDCB
 from ..configs import get_lut
 from ..match import fuzzy_merge, fix_lut, make_lut_from
 from ..metadata import GlobAttrsFeeder, BboxCB, DepthRangeCB, TimeRangeCB, ZoteroCB, KeyValuePairCB
@@ -414,6 +414,11 @@ class RemapBodyPartCB(PerGroupCB):
         by_cat = pd.Series(list(zip(df['Product category'], part)), index=df.index).map(body_parts_by_category)
         df['BODY_PART'] = by_cat.fillna(part.map(body_parts)).map(get_lut('BODY_PART')).fillna(0).astype(int)
 
+# %% #931344d2
+class AddStationCB(PerGroupCB):
+    "Set `STATION` from `Sampling point`, with an empty string where there is none"
+    def each_grp(self, grp, df, tfm): df['STATION'] = df['Sampling point'].fillna('').astype(str)
+
 # %% #00fe523a
 def get_cbs() -> list:
     "Callbacks, in pipeline order, that turn the raw data into MARIS-standard DataFrames"
@@ -430,7 +435,9 @@ def get_cbs() -> list:
         SanitizeLonLatCB(),
         AddDepthCB(),
         RemapCB(lut=species_lut, col_remap='SPECIES', col_src='Japanese name', grps=['BIOTA']),
-        RemapBodyPartCB()]
+        RemapBodyPartCB(),
+        AddStationCB(),
+        AddSampleIDCB()]
 
 # %% #67aa5230
 kw = ['oceanography', 'Earth Science > Oceans > Ocean Chemistry> Radionuclides',

@@ -8,15 +8,16 @@ Docs: https://franckalbinet.github.io/marisco/handlers/jaea_misonou.md"""
 __all__ = ['src_dir', 'lut_dir', 'zotero_key', 'status', 'fnames', 'col_en', 'excluded_nuclides', 'pending_nuclides',
            'fixes_nuclide_names', 'nuclide_lut', 'excluded_biota', 'group_units', 'unit_names', 'unit_lut', 'lut_dl',
            'value_cols', 'kw', 'read_lut', 'load_data', 'DropNuclidesCB', 'nuclide_names', 'DropBiotaCB', 'AddUnitCB',
-           'parse_value', 'ParseValueCB', 'get_cbs', 'get_attrs', 'encode']
+           'parse_value', 'ParseValueCB', 'ParseSamplingTimeCB', 'get_cbs', 'get_attrs', 'encode']
 
 # %% #d0682153
 from fastcore.all import *
+import datetime
 import re
 import numpy as np
 import pandas as pd
 
-from ..callbacks import Transformer, PerGroupCB, RemapCB
+from ..callbacks import Transformer, PerGroupCB, RemapCB, EncodeTimeCB
 from ..configs import get_lut
 from ..match import fuzzy_merge, fix_lut, make_lut_from
 from ..metadata import GlobAttrsFeeder, BboxCB, DepthRangeCB, TimeRangeCB, ZoteroCB, KeyValuePairCB
@@ -199,6 +200,16 @@ class ParseValueCB(PerGroupCB):
         df['VALUE'] = value * factor
         df['DL'] = dl.fillna(0).astype(int)
 
+# %% #183fd53c
+class ParseSamplingTimeCB(PerGroupCB):
+    "Set `TIME` from `Sampling date`, adding the time of day of `Sampling time` when the date has none"
+    def each_grp(self, grp, df, tfm):
+        date = df['Sampling date']
+        tod = pd.to_timedelta(df.get('Sampling time', pd.Series(index=df.index, dtype=object)).map(
+            lambda t: pd.Timedelta(hours=t.hour, minutes=t.minute, seconds=t.second) if isinstance(t, datetime.time) else None))
+        add = (date == date.dt.normalize()) & tod.notna()
+        df['TIME'] = date.where(~add, date + tod)
+
 # %% #00fe523a
 def get_cbs() -> list:
     "Callbacks, in pipeline order, that turn the raw data into MARIS-standard DataFrames"
@@ -208,7 +219,9 @@ def get_cbs() -> list:
         AddUnitCB(),
         RemapCB(lut=nuclide_lut, col_remap='NUCLIDE', col_src='Analysed item'),
         RemapCB(lut=unit_lut, col_remap='UNIT', col_src='Unit'),
-        ParseValueCB()]
+        ParseValueCB(),
+        ParseSamplingTimeCB(),
+        EncodeTimeCB()]
 
 # %% #67aa5230
 kw = ['oceanography', 'Earth Science > Oceans > Ocean Chemistry> Radionuclides',

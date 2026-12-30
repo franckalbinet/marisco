@@ -2163,7 +2163,7 @@ wheels = [
 
 [[package]]
 name = "marisco"
-version = "1.13.1"
+version = "1.13.2"
 source = { editable = "." }
 dependencies = [
     { name = "fastcore", version = "2.2.31", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },

@@ -2,6 +2,14 @@
 
 <!-- do not remove -->
 
+## 1.13.1
+
+### New Features
+
+- New handler: NCC, Norwegian Coastal Current 2012 (I-129, U-236 and U-238 seawater) ([#106](https://github.com/franckalbinet/marisco/issues/106), [#107](https://github.com/franckalbinet/marisco/pull/107)), thanks to [@M-Makoto-M](https://github.com/M-Makoto-M)
+- New handler: MFRI, survey B12-2024 around Iceland (I-129, U-236 and U-238 seawater) ([#104](https://github.com/franckalbinet/marisco/issues/104), [#105](https://github.com/franckalbinet/marisco/pull/105)), thanks to [@M-Makoto-M](https://github.com/M-Makoto-M)
+
+
 ## 1.13.0
 
 ### New Features

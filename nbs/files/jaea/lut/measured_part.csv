@@ -1,0 +1,11 @@
+ja,n,datasets,en,notes,reviewed
+可食部,384101,biota biota_fa_cs134 biota_fa_cs137,Edible part,,False
+筋肉,31380,biota,Muscle,,False
+全体,16556,biota biota_fa_cs134 biota_fa_cs137,Whole organism,,False
+加工品,7666,biota_fa_cs134 biota_fa_cs137,Processed product,,False
+可食部以外,5948,biota_fa_cs134 biota_fa_cs137,Non-edible part,,False
+筋⾁,3090,biota,Muscle,"Same as 筋肉, written with the Kangxi radical ⾁ (U+2F81); NFKC normalisation merges them",False
+貝殻,52,biota,Shell,,False
+軟体部,15,biota,Soft parts,,False
+胃内容物,8,biota,Stomach contents,,False
+皮付き筋肉,5,biota,Muscle with skin,,False

@@ -1,0 +1,5 @@
+ja,n,datasets,en,notes,reviewed
+Bq/kg,402001,biota biota_fa_cs134 biota_fa_cs137,Bq/kg,Basis not stated. Fishery product results in Japan are usually wet weight: confirm,False
+Bq/kg 生重量,38497,biota,Bq/kg wet weight,,False
+Bq/kg(加工),7762,biota_fa_cs134 biota_fa_cs137,Bq/kg (processed product),"Basis is the processed product, not the raw organism",False
+Bq/L,992,biota,Bq/L,"In biota: check which nuclides, probably tissue free-water tritium",False

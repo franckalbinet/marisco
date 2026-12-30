@@ -1,0 +1,16 @@
+ja,n,datasets,en,notes,reviewed
+表層(海面～2m程度),77770,seawater,Surface (to about 2 m below the sea surface),,False
+表層(海面～3m程度),57188,seawater,Surface (to about 3 m below the sea surface),,False
+－,47287,sediment,Not applicable,"Full-width dash, sediment",False
+底層(海底～5m程度),29750,seawater,Bottom (within about 5 m of the seabed),,False
+表層(海面～7m程度の範囲),8169,seawater,Surface (within about 7 m of the sea surface),,False
+底層(海底～40m程度),3408,seawater,Bottom (within about 40 m of the seabed),,False
+中層(深度100m),1456,seawater,Middle (depth 100 m),,False
+底層(海底～2m程度),1146,seawater,Bottom (within about 2 m of the seabed),,False
+-,1060,sediment,Not applicable,Half-width dash variant of －,False
+中層(深度50m),626,seawater,Middle (depth 50 m),,False
+中層(海面から100m程度),520,seawater,Middle (about 100 m below the sea surface),,False
+中層(海面から200m程度),520,seawater,Middle (about 200 m below the sea surface),,False
+中層(海面から300m程度),520,seawater,Middle (about 300 m below the sea surface),,False
+中層(海面から500m程度),520,seawater,Middle (about 500 m below the sea surface),,False
+下層,110,seawater,Lower layer,Depth not stated,False

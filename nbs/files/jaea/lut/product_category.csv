@@ -1,0 +1,6 @@
+ja,n,datasets,en,notes,reviewed
+魚類,363851,biota biota_fa_cs134 biota_fa_cs137,Fish,,False
+その他水産動物類,44931,biota biota_fa_cs134 biota_fa_cs137,Other aquatic animals,,False
+貝類,26473,biota biota_fa_cs134 biota_fa_cs137,Shellfish,,False
+海藻類,13571,biota biota_fa_cs134 biota_fa_cs137,Seaweeds,,False
+魚,12,biota_fa_cs134 biota_fa_cs137,Fish,Variant of 魚類,False

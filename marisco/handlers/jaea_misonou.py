@@ -6,12 +6,14 @@ Docs: https://franckalbinet.github.io/marisco/handlers/jaea_misonou.md"""
 
 # %% auto #0
 __all__ = ['src_dir', 'lut_dir', 'zotero_key', 'status', 'fnames', 'col_en', 'excluded_nuclides', 'pending_nuclides',
-           'fixes_nuclide_names', 'nuclide_lut', 'excluded_biota', 'group_units', 'unit_names', 'unit_lut', 'kw',
-           'read_lut', 'load_data', 'DropNuclidesCB', 'nuclide_names', 'DropBiotaCB', 'AddUnitCB', 'get_cbs',
-           'get_attrs', 'encode']
+           'fixes_nuclide_names', 'nuclide_lut', 'excluded_biota', 'group_units', 'unit_names', 'unit_lut', 'lut_dl',
+           'value_cols', 'kw', 'read_lut', 'load_data', 'DropNuclidesCB', 'nuclide_names', 'DropBiotaCB', 'AddUnitCB',
+           'parse_value', 'ParseValueCB', 'get_cbs', 'get_attrs', 'encode']
 
 # %% #d0682153
 from fastcore.all import *
+import re
+import numpy as np
 import pandas as pd
 
 from ..callbacks import Transformer, PerGroupCB, RemapCB
@@ -166,6 +168,37 @@ unit_names = {
     'Bq/kg': 'Bq per kgw'} # Fisheries Agency: basis not stated, read as wet weight
 unit_lut = {k: get_lut('UNIT')[v] for k, v in unit_names.items()}
 
+# %% #f7951d86
+def parse_value(
+    v # Provider activity: a number, or text such as `約1.1E+00`, `約16～28` or `不検出`
+) -> float: # The number, the upper bound of a range, or NaN if there is none
+    "Number of a provider activity, with the upper bound of a range"
+    if isinstance(v, str): return pd.to_numeric(re.split(r'～|<&<', v.replace('約', ''))[-1], errors='coerce')
+    return float(v) if isinstance(v, (int, float)) else np.nan
+
+# %% #f96558dc
+lut_dl = {'=': 1, # Detected value
+          '<': 2} # Detection limit
+value_cols = {'BIOTA': ('Activity concentration', 1),
+              'SEDIMENT': ('Activity concentration (Bq/kg dry soil)', 1),
+              'SEAWATER': ('Activity concentration (Bq/L)', 1000)} # {group: (activity column, factor to the MARIS unit)}
+
+# %% #df89df7e
+class ParseValueCB(PerGroupCB):
+    "Set `VALUE` and `DL` from the activity and its detection flag, converting seawater from Bq/L to Bq/m³"
+    def __init__(self,
+        cols:dict=value_cols, # {group: (activity column, factor to the MARIS unit)}
+        lut:dict=lut_dl # {detection flag: MARIS DL code}
+    ): store_attr()
+    def each_grp(self, grp, df, tfm):
+        col, factor = self.cols[grp]
+        value = df[col].map(parse_value)
+        dl = df['Detected / not detected'].map(self.lut)
+        nd = (dl == 2) & ~(value > 0)
+        dl[nd], value[nd] = 3, np.nan
+        df['VALUE'] = value * factor
+        df['DL'] = dl.fillna(0).astype(int)
+
 # %% #00fe523a
 def get_cbs() -> list:
     "Callbacks, in pipeline order, that turn the raw data into MARIS-standard DataFrames"
@@ -174,7 +207,8 @@ def get_cbs() -> list:
         DropNuclidesCB(),
         AddUnitCB(),
         RemapCB(lut=nuclide_lut, col_remap='NUCLIDE', col_src='Analysed item'),
-        RemapCB(lut=unit_lut, col_remap='UNIT', col_src='Unit')]
+        RemapCB(lut=unit_lut, col_remap='UNIT', col_src='Unit'),
+        ParseValueCB()]
 
 # %% #67aa5230
 kw = ['oceanography', 'Earth Science > Oceans > Ocean Chemistry> Radionuclides',

@@ -8,7 +8,7 @@ Docs: https://franckalbinet.github.io/marisco/handlers/jaea_misonou.md"""
 __all__ = ['src_dir', 'lut_dir', 'zotero_key', 'status', 'fnames', 'col_en', 'excluded_nuclides', 'pending_nuclides',
            'fixes_nuclide_names', 'nuclide_lut', 'excluded_biota', 'group_units', 'unit_names', 'unit_lut', 'lut_dl',
            'value_cols', 'kw', 'read_lut', 'load_data', 'DropNuclidesCB', 'nuclide_names', 'DropBiotaCB', 'AddUnitCB',
-           'parse_value', 'ParseValueCB', 'ParseSamplingTimeCB', 'get_cbs', 'get_attrs', 'encode']
+           'parse_value', 'ParseValueCB', 'ParseSamplingTimeCB', 'AddLonLatCB', 'get_cbs', 'get_attrs', 'encode']
 
 # %% #d0682153
 from fastcore.all import *
@@ -17,7 +17,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from ..callbacks import Transformer, PerGroupCB, RemapCB, EncodeTimeCB
+from ..callbacks import Transformer, PerGroupCB, RemapCB, EncodeTimeCB, SanitizeLonLatCB
 from ..configs import get_lut
 from ..match import fuzzy_merge, fix_lut, make_lut_from
 from ..metadata import GlobAttrsFeeder, BboxCB, DepthRangeCB, TimeRangeCB, ZoteroCB, KeyValuePairCB
@@ -210,6 +210,13 @@ class ParseSamplingTimeCB(PerGroupCB):
         add = (date == date.dt.normalize()) & tod.notna()
         df['TIME'] = date.where(~add, date + tod)
 
+# %% #e24b9fb0
+class AddLonLatCB(PerGroupCB):
+    "Set `LAT` and `LON` from `Latitude` and `Longitude`, dropping the rows without coordinates"
+    def each_grp(self, grp, df, tfm):
+        df = df.dropna(subset=['Latitude', 'Longitude'])
+        tfm.dfs[grp] = df.assign(LAT=df.Latitude, LON=df.Longitude)
+
 # %% #00fe523a
 def get_cbs() -> list:
     "Callbacks, in pipeline order, that turn the raw data into MARIS-standard DataFrames"
@@ -221,7 +228,9 @@ def get_cbs() -> list:
         RemapCB(lut=unit_lut, col_remap='UNIT', col_src='Unit'),
         ParseValueCB(),
         ParseSamplingTimeCB(),
-        EncodeTimeCB()]
+        EncodeTimeCB(),
+        AddLonLatCB(),
+        SanitizeLonLatCB()]
 
 # %% #67aa5230
 kw = ['oceanography', 'Earth Science > Oceans > Ocean Chemistry> Radionuclides',

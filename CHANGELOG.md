@@ -2,6 +2,14 @@
 
 <!-- do not remove -->
 
+## 1.14.0
+
+### New Features
+
+- New handler: JAEA, Fukushima marine monitoring from six organisations, as of October 2026, superseding the TEPCO handler, whose module `marisco.handlers.tepco` is removed ([#111](https://github.com/franckalbinet/marisco/pull/111)), thanks to [@franckalbinet](https://github.com/franckalbinet)
+- Update the nuclide lookup table from the 2026-12-22 MARIS export ([#110](https://github.com/franckalbinet/marisco/pull/110)), thanks to [@franckalbinet](https://github.com/franckalbinet)
+
+
 ## 1.13.1
 
 ### New Features

@@ -2,6 +2,12 @@
 
 <!-- do not remove -->
 
+## 1.14.1
+
+### Removed
+
+- Remove seven unused lookup tables and NetCDF test files from the package data, shrinking the wheel from 3.56 MB to 0.83 MB
+
 ## 1.14.0
 
 ### New Features

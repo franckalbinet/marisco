@@ -32,12 +32,12 @@ The harmonised data reaches users through three channels: the [explore portal](h
 | [FRAM STRAIT](https://franckalbinet.github.io/marisco/handlers/fram_strait.html) | Fram Strait 2020-2025 I-129, U-236, U-238 seawater radionuclide data | Active |
 | [GEOTRACES](https://franckalbinet.github.io/marisco/handlers/geotraces.html) | BODC GEOTRACES oceanographic radionuclide data | Active |
 | [HELCOM](https://franckalbinet.github.io/marisco/handlers/helcom.html) | Baltic Sea marine environment monitoring data | Active |
+| [JAEA](https://franckalbinet.github.io/marisco/handlers/jaea.html) | JAEA compilation of Japanese marine monitoring data after the Fukushima Daiichi accident, from six organisations, as of October 2026 (seawater, sediment and biota), one file per organisation | Under review |
 | [JOIS](https://franckalbinet.github.io/marisco/handlers/jois.html) | BGOS-JOIS Beaufort Sea seawater radionuclide data | Active |
 | [MARIS LEGACY](https://franckalbinet.github.io/marisco/handlers/maris_legacy.html) | MARIS legacy database dump | Active |
 | [MFRI](https://franckalbinet.github.io/marisco/handlers/mfri.html) | MFRI Iceland surveys I-129, U-236 and U-238 seawater data | Under review |
 | [NCC](https://franckalbinet.github.io/marisco/handlers/ncc.html) | Norwegian Coastal Current 2012 I-129, U-236 and U-238 seawater data | Under review |
 | [OSPAR](https://franckalbinet.github.io/marisco/handlers/ospar.html) | OSPAR radioactive substances monitoring data (seawater and biota) | Under review |
-| [TEPCO](https://franckalbinet.github.io/marisco/handlers/tepco.html) | TEPCO data | Under refactoring |
 
 ## Install
 

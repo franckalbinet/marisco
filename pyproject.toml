@@ -94,7 +94,7 @@ sidebar-links = [
     "handlers/mfri.ipynb",
     "handlers/ncc.ipynb",
     "handlers/ospar.ipynb",
-    "handlers/tepco.ipynb",
+    "handlers/jaea.ipynb",
   ] },
   { text = "API", children = [
     "api/callbacks.ipynb",

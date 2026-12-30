@@ -64,7 +64,8 @@ All commands accept `-h` for help.
 > [!TIP]
 > List available handlers
 >
-> Run `marisco-ingest` with an invalid handler name. The command prints the available handlers.
+> Run `marisco-ingest` with an invalid handler name. The command prints the
+> available handlers.
 
 ### Ingest a provider dataset
 
@@ -72,7 +73,8 @@ All commands accept `-h` for help.
 $ marisco-ingest helcom output/100-HELCOM-MORS-2024.nc
 ```
 
-The handler name selects the provider. Each handler decides whether to download the source data or read it from a local file.
+The handler name selects the provider. Each handler decides whether to download
+the source data or read it from a local file.
 
 ### Ingest a MARIS legacy database dump
 
@@ -88,7 +90,8 @@ $ marisco-ingest maris_legacy ~/output \
     --ref_ids "16,30"
 ```
 
-If a handler produces several files, the command writes them to the destination folder. It creates the folder if it does not exist.
+If a handler produces several files, the command writes them to the destination
+folder. It creates the folder if it does not exist.
 
 ### Export NetCDF4 to MARIS CSV
 
@@ -96,7 +99,9 @@ If a handler produces several files, the command writes them to the destination 
 $ marisco-export ~/output/191-OSPAR-2024.nc
 ```
 
-The command appends the sample type to the output name. For example, `191-OSPAR-2024_BIOTA.csv`. It creates one CSV file for each sample type in the NetCDF4 file.
+The command appends the sample type to the output name. For example,
+`191-OSPAR-2024_BIOTA.csv`. It creates one CSV file for each sample type in the
+NetCDF4 file.
 
 Use `--dest` to choose a different output stem.
 
@@ -151,4 +156,5 @@ ncgen -4 -o nbs/files/nc/maris-template.nc nbs/files/cdl/maris.cdl
 
 ## Acknowledgements
 
-Development of this package was supported by the [Solveit](https://solve.it.com) platform, an interactive development environment for dialog-driven software engineering.
+Development of this package was supported by the [Solveit](https://solve.it.com) platform,
+an interactive development environment for dialog-driven software engineering.

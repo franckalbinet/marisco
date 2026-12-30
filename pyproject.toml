@@ -33,7 +33,7 @@ marisco-poll = "marisco.cli.poll:main"
 include = ["marisco", "marisco.*"]
 
 [tool.setuptools.package-data]
-marisco = ["files/lut/*.xlsx", "files/nc/*.nc"]
+marisco = ["files/lut/*.xlsx", "files/nc/*.nc", "files/jaea/lut/*.csv"]
 
 [tool.fastship]
 ship-path = "nbs"

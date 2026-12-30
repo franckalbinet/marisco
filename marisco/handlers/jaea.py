@@ -21,14 +21,14 @@ import numpy as np
 import pandas as pd
 
 from ..callbacks import Transformer, PerGroupCB, RemapCB, EncodeTimeCB, SanitizeLonLatCB, AddSampleIDCB
-from ..configs import get_lut
+from ..configs import get_lut, lut_path
 from ..match import fuzzy_merge, fix_lut, make_lut_from
 from ..metadata import GlobAttrsFeeder, BboxCB, DepthRangeCB, TimeRangeCB, KeyValuePairCB
 from ..encoders import NetCDFEncoder
 
 # %% #d4fcea52
 src_dir = '../../_data/fukushima_marine'
-lut_dir = '../files/jaea/lut'
+lut_dir = lut_path().parent/'jaea/lut'
 status = 'Under review'
 
 # %% #fbd75bd1

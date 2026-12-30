@@ -8,7 +8,8 @@ Docs: https://franckalbinet.github.io/marisco/handlers/jaea_misonou.md"""
 __all__ = ['src_dir', 'lut_dir', 'zotero_key', 'status', 'fnames', 'col_en', 'excluded_nuclides', 'pending_nuclides',
            'fixes_nuclide_names', 'nuclide_lut', 'excluded_biota', 'group_units', 'unit_names', 'unit_lut', 'lut_dl',
            'value_cols', 'kw', 'read_lut', 'load_data', 'DropNuclidesCB', 'nuclide_names', 'DropBiotaCB', 'AddUnitCB',
-           'parse_value', 'ParseValueCB', 'ParseSamplingTimeCB', 'AddLonLatCB', 'get_cbs', 'get_attrs', 'encode']
+           'parse_value', 'ParseValueCB', 'ParseSamplingTimeCB', 'AddLonLatCB', 'parse_depth', 'AddDepthCB', 'get_cbs',
+           'get_attrs', 'encode']
 
 # %% #d0682153
 from fastcore.all import *
@@ -217,6 +218,29 @@ class AddLonLatCB(PerGroupCB):
         df = df.dropna(subset=['Latitude', 'Longitude'])
         tfm.dfs[grp] = df.assign(LAT=df.Latitude, LON=df.Longitude)
 
+# %% #519778e8
+def parse_depth(
+    v # Provider sampling depth: a number, or text such as `0.5m` or `0-1`
+) -> float: # The depth, the midpoint of a range, or NaN if there is none
+    "Sampling depth in metres of a provider value, with the midpoint of a range"
+    if not isinstance(v, str): return float(v) if pd.notna(v) else np.nan
+    if m := re.fullmatch(r'([\d.]+)-([\d.]+)', v): return (float(m[1]) + float(m[2])) / 2
+    return pd.to_numeric(v.removesuffix('m'), errors='coerce')
+
+# %% #2d55bd08
+class AddDepthCB(PerGroupCB):
+    "Set `SMP_DEPTH` and `TOT_DEPTH` of seawater, and `TOP`, `BOTTOM` and `TOT_DEPTH` of sediment"
+    def __init__(self): self.grps = ['SEAWATER', 'SEDIMENT']
+    def each_grp(self, grp, df, tfm):
+        df['TOT_DEPTH'] = df['Water depth (m)']
+        if grp == 'SEAWATER':
+            depth = df['Water sampling depth (m)'].map(parse_depth)
+            layer = df['Layer (surface / middle / bottom)'].str.extract(r'表層\(海面～(\d+)m', expand=False).astype(float)
+            df['SMP_DEPTH'] = depth.fillna(layer).fillna(-1)
+        else:
+            bottom = df['Sediment sampling depth (cm)'].where(lambda s: s > 0)
+            df['TOP'], df['BOTTOM'] = bottom * 0, bottom
+
 # %% #00fe523a
 def get_cbs() -> list:
     "Callbacks, in pipeline order, that turn the raw data into MARIS-standard DataFrames"
@@ -230,7 +254,8 @@ def get_cbs() -> list:
         ParseSamplingTimeCB(),
         EncodeTimeCB(),
         AddLonLatCB(),
-        SanitizeLonLatCB()]
+        SanitizeLonLatCB(),
+        AddDepthCB()]
 
 # %% #67aa5230
 kw = ['oceanography', 'Earth Science > Oceans > Ocean Chemistry> Radionuclides',

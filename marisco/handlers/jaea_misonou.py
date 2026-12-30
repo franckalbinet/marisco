@@ -7,9 +7,9 @@ Docs: https://franckalbinet.github.io/marisco/handlers/jaea_misonou.md"""
 # %% auto #0
 __all__ = ['src_dir', 'lut_dir', 'zotero_key', 'status', 'fnames', 'col_en', 'excluded_nuclides', 'pending_nuclides',
            'fixes_nuclide_names', 'nuclide_lut', 'excluded_biota', 'group_units', 'unit_names', 'unit_lut', 'lut_dl',
-           'value_cols', 'kw', 'read_lut', 'load_data', 'DropNuclidesCB', 'nuclide_names', 'DropBiotaCB', 'AddUnitCB',
-           'parse_value', 'ParseValueCB', 'ParseSamplingTimeCB', 'AddLonLatCB', 'parse_depth', 'AddDepthCB', 'get_cbs',
-           'get_attrs', 'encode']
+           'value_cols', 'species_names', 'species_table', 'fixes_species', 'species_lut', 'kw', 'read_lut',
+           'load_data', 'DropNuclidesCB', 'nuclide_names', 'DropBiotaCB', 'AddUnitCB', 'parse_value', 'ParseValueCB',
+           'ParseSamplingTimeCB', 'AddLonLatCB', 'parse_depth', 'AddDepthCB', 'get_cbs', 'get_attrs', 'encode']
 
 # %% #d0682153
 from fastcore.all import *
@@ -241,6 +241,158 @@ class AddDepthCB(PerGroupCB):
             bottom = df['Sediment sampling depth (cm)'].where(lambda s: s > 0)
             df['TOP'], df['BOTTOM'] = bottom * 0, bottom
 
+# %% #a3274123
+species_names = { # {Japanese name: scientific name}
+    'アイナメ': 'Hexagrammos otakii',
+    'アオサ属': 'Ulva',
+    'アカエイ': 'Hemitrygon akajei',
+    'アカガイ': 'Anadara broughtonii',
+    'アカガレイ': 'Hippoglossoides dubius',
+    'アカシタビラメ': 'Cynoglossus joyneri',
+    'アサバガレイ': 'Lepidopsetta mochigarei',
+    'アブラツノザメ': 'Squalus suckleyi',
+    'アラメ': 'Eisenia bicyclis',
+    'アンコウ': 'Lophiomus setigerus',
+    'イシカワシラウオ': 'Salangichthys ishikawae',
+    'イシガキダイ': 'Oplegnathus punctatus',
+    'イシガレイ': 'Platichthys bicoloratus',
+    'イシダイ': 'Oplegnathus fasciatus',
+    'イセエビ': 'Panulirus japonicus',
+    'イラコアナゴ': 'Synaphobranchus kaupii',
+    'ウバガイ': 'Pseudocardium sachalinense',
+    'ウマヅラハギ': 'Thamnaconus modestus',
+    'エゾアワビ': 'Haliotis discus hannai',
+    'エゾイソアイナメ': 'Physiculus maximowiczi',
+    'エゾハリイカ': 'Sepia andreana',
+    'エゾバフンウニ': 'Strongylocentrotus intermedius',
+    'エビジャコ': 'Crangon affinis',
+    'オオクチイシナギ': 'Stereolepis doederleini',
+    'オオバツノマタ': 'Chondrus giganteus',
+    'カガミダイ': 'Zenopsis nebulosa',
+    'カサゴ': 'Sebastiscus marmoratus',
+    'カスザメ': 'Squatina japonica',
+    'カツオ': 'Katsuwonus pelamis',
+    'カナガシラ': 'Lepidotrigla microptera',
+    'ガザミ': 'Portunus trituberculatus',
+    'ガンゾウビラメ': 'Pseudorhombus cinnamoneus',
+    'キアンコウ': 'Lophius litulon',
+    'キシエビ': 'Metapenaeopsis dalei',
+    'キツネメバル': 'Sebastes vulpes',
+    'キンアンコウ': 'Lophiidae', # An anglerfish: species not identified
+    'キンメダイ': 'Beryx splendens',
+    'ギンアナゴ': 'Gnathophis nystromi',
+    'クサウオ': 'Liparis tanakae',
+    'クロアワビ': 'Haliotis discus',
+    'クロソイ': 'Sebastes schlegelii',
+    'クロダイ': 'Acanthopagrus schlegelii',
+    'ケムシカジカ': 'Hemitripterus villosus',
+    'コウナゴ': 'Ammodytes', # Juvenile sand lance
+    'コモンカスベ': 'Okamejei kenojei',
+    'コンブ属': 'Saccharina', # Kelp genus
+    'ゴマサバ': 'Scomber australasicus',
+    'サザナミフグ': 'Arothron hispidus',
+    'サメガレイ': 'Clidoderma asperrimum',
+    'サルエビ': 'Trachysalambria curvirostris',
+    'サンマ': 'Cololabis saira',
+    'シイラ': 'Coryphaena hippurus',
+    'ショウサイフグ': 'Takifugu snyderi',
+    'シラス': 'Engraulis japonicus', # Whitebait, mostly larval Japanese anchovy
+    'シログチ': 'Pennahia argentata',
+    'シロザケ': 'Oncorhynchus keta',
+    'シロシュモクザメ': 'Sphyrna zygaena',
+    'シロメバル': 'Sebastes cheni',
+    'ジンドウイカ': 'Loliolus japonica',
+    'スケトウダラ': 'Gadus chalcogrammus',
+    'スズキ': 'Lateolabrax japonicus',
+    'スルメイカ': 'Todarodes pacificus',
+    'ソウハチ': 'Cleisthenes pinetorum',
+    'タカノハダイ': 'Goniistius zonatus',
+    'タチウオ': 'Trichiurus japonicus',
+    'チダイ': 'Evynnis tumifrons',
+    'ツノマタ': 'Chondrus ocellatus',
+    'ツマリカスベ': 'Rajidae', # A skate: species not identified
+    'トビエイ': 'Myliobatis tobijei',
+    'トラザメ': 'Scyliorhinus torazame',
+    'トラフグ': 'Takifugu rubripes',
+    'ドタブカ': 'Carcharhinus obscurus',
+    'ドチザメ': 'Triakis scyllium',
+    'ナガヅカ': 'Stichaeus grigorjewi',
+    'ニタリ': 'Alopias pelagicus',
+    'ニベ': 'Nibea mitsukurii',
+    'ヌマガレイ': 'Platichthys stellatus',
+    'ネコザメ': 'Heterodontus japonicus',
+    'ハリガネ': 'Ahnfeltia plicata', # A red alga
+    'ババガレイ': 'Microstomus achne',
+    'ヒガンフグ': 'Takifugu pardalis',
+    'ヒメエゾボラ': 'Neptunea arthritica',
+    'ヒラコブシ': 'Invertebrata', # Not identified: "other aquatic animals"
+    'ヒラツメガニ': 'Ovalipes punctatus',
+    'ヒラメ': 'Paralichthys olivaceus',
+    'ヒレグロ': 'Glyptocephalus stelleri',
+    'ビンナガ': 'Thunnus alalunga',
+    'フダラク': 'Seaweed', # A seaweed: species not identified
+    'ブリ': 'Seriola quinqueradiata',
+    'ホウボウ': 'Chelidonichthys spinosus',
+    'ホシエイ': 'Bathytoshia matsubarai',
+    'ホシガレイ': 'Verasper variegatus',
+    'ホシザメ': 'Mustelus manazo',
+    'ホタテガイ': 'Mizuhopecten yessoensis',
+    'ホンダワラ類': 'Sargassum',
+    'ボラ': 'Mugil cephalus',
+    'マアジ': 'Trachurus japonicus',
+    'マアナゴ': 'Conger myriaster',
+    'マイワシ': 'Sardinops melanostictus',
+    'マガキ': 'Magallana gigas',
+    'マガレイ': 'Pseudopleuronectes herzensteini',
+    'マコガレイ': 'Pseudopleuronectes yokohamae',
+    'マゴチ': 'Platycephalus', # Japanese flathead
+    'マサバ': 'Scomber japonicus',
+    'マダイ': 'Pagrus major',
+    'マダコ': 'Octopus vulgaris',
+    'マダラ': 'Gadus macrocephalus',
+    'マツカワ': 'Verasper moseri',
+    'マトウダイ': 'Zeus faber',
+    'マナマコ': 'Apostichopus japonicus',
+    'マフグ': 'Takifugu porphyreus',
+    'マボヤ': 'Halocynthia roretzi',
+    'ミズダコ': 'Enteroctopus dofleini',
+    'ムシガレイ': 'Eopsetta grigorjewi',
+    'ムラソイ': 'Sebastes pachycephalus',
+    'メイタガレイ': 'Pleuronichthys cornutus',
+    'メジロザメ': 'Carcharhinus plumbeus',
+    'メダイ': 'Hyperoglyphe japonica',
+    'ヤナギダコ': 'Paroctopus conispadiceus',
+    'ヤナギムシガレイ': 'Tanakius kitaharae',
+    'ヤリイカ': 'Heterololigo bleekeri',
+    'ワカメ': 'Undaria pinnatifida',
+    '混合魚種': 'Pisces', # Mixed fish species
+    '混合魚種A': 'Pisces', # Mixed fish species
+    '混合魚種B': 'Pisces', # Mixed fish species
+}
+
+# %% #b79398ec
+species_table = pd.DataFrame({'ja': list(species_names), 'name': list(species_names.values())})
+
+# %% #3bcfe205
+fixes_species = { # {scientific name: MARIS species}
+    'Trichiurus japonicus': 'Trichiurus lepturus japonicus',
+    'Paroctopus conispadiceus': 'Octopus conispadiceus',
+    'Bathytoshia matsubarai': 'Dasyatis matsubarai',
+    'Lepidopsetta mochigarei': 'Pleuronectes mochigarei',
+    'Pseudocardium sachalinense': 'Spisula sachalinensis',
+    'Saccharina': 'Laminaria',
+    'Carcharhinus obscurus': 'Carcharhinus',
+    'Carcharhinus plumbeus': 'Carcharhinus',
+    'Sphyrna zygaena': 'Sphyrnidae',
+    'Strongylocentrotus intermedius': 'Echinoidea',
+    'Crangon affinis': 'Caridea',
+    'Anadara broughtonii': 'Bivalvia',
+    'Ahnfeltia plicata': 'Rhodophyta',
+}
+
+# %% #5cf32179
+species_lut = make_lut_from(species_table, 'ja', 'name', 'SPECIES', fixes=fixes_species)
+
 # %% #00fe523a
 def get_cbs() -> list:
     "Callbacks, in pipeline order, that turn the raw data into MARIS-standard DataFrames"
@@ -255,7 +407,8 @@ def get_cbs() -> list:
         EncodeTimeCB(),
         AddLonLatCB(),
         SanitizeLonLatCB(),
-        AddDepthCB()]
+        AddDepthCB(),
+        RemapCB(lut=species_lut, col_remap='SPECIES', col_src='Japanese name', grps=['BIOTA'])]
 
 # %% #67aa5230
 kw = ['oceanography', 'Earth Science > Oceans > Ocean Chemistry> Radionuclides',
